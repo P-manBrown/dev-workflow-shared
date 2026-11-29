@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# copy: ファイル・ディレクトリ・実行権限・submodule からファイルへの置き換え
+# copy: files, directories, executable bits, and replacing a submodule with files
 source "$(dirname "$0")/helpers.sh"
 
 make_source "$WORK/src"

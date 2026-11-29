@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# sync/tests のテストをすべて実行する
+# Run all the tests in sync/tests
 set -uo pipefail
 
 tests_dir=$(cd "$(dirname "$0")" && pwd)

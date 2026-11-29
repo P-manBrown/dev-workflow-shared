@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# settings.json への hook の登録の差し込み
+# Registering hooks into settings.json
 source "$(dirname "$0")/helpers.sh"
 
 protect='bash "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-shared-files.sh"'

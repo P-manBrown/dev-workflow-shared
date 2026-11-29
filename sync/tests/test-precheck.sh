@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# 正本の検査: 合わなければ配る先に何も書かずに止まる
+# Source validation: stop without writing anything to the target when it does not fit
 source "$(dirname "$0")/helpers.sh"
 
-# expect_stop <名前> <正本> <stderr に含まれる文字列>
+# expect_stop <name> <source> <string contained in stderr>
 expect_stop() {
   rm -rf "$WORK/dst"
   make_target "$WORK/dst"

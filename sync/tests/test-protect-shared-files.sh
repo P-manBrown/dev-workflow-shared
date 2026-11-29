@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# files/all/.claude/hooks/protect-shared-files.sh を stdin から直接実行する
+# Run files/all/.claude/hooks/protect-shared-files.sh directly from stdin
 source "$(dirname "$0")/helpers.sh"
 
 HOOK="$REPO_ROOT/files/all/.claude/hooks/protect-shared-files.sh"

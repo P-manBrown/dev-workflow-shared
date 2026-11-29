@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# 共通ファイルを 1 リポジトリへ同期する。
-# 使い方: sync.sh <正本のリポジトリ> <配る先のリポジトリ> <配る先のリポジトリ名>
-# 正本は HEAD の tree から読む。配る先は作業ツリーと index を書き換え、commit はしない。
-# 標準出力: copied:/deleted:/hook: の行と、最後に result: changed か result: no-changes
+# Sync the shared files into one repository.
+# Usage: sync.sh <source repo> <target repo> <target repo name>
+# The source is read from the HEAD tree. The target's working tree and index are rewritten; no commit is made.
+# Stdout: copied:/deleted:/hook: lines, then result: changed or result: no-changes at the end
 set -euo pipefail
 
 manifest_path=files/all/.claude/shared-files.json
@@ -48,7 +48,7 @@ is_covered() {
   return 1
 }
 
-# 1. 正本の検査（配る先に何も書かない）
+# 1. Validate the source (writes nothing to the target)
 errors=()
 expected_paths=()
 for path in "${copy[@]}"; do
@@ -120,7 +120,7 @@ write_blob() {
   fi
 }
 
-# 配る先が path を submodule として持っていたら、.gitmodules の該当の節を外す。残りの節が無ければ .gitmodules も消す
+# If the target has the path as a submodule, remove its section from .gitmodules. Remove .gitmodules too if no sections remain
 drop_gitmodule() {
   local path=$1 key value name
   [ -f "$dst/.gitmodules" ] || return 0
@@ -157,7 +157,7 @@ for path in "${copy[@]}"; do
   printf 'copied: %s\n' "$path"
 done
 
-# 4. settings.json の hooks
+# 4. hooks in settings.json
 remove=()
 for path in "${copy[@]}"; do
   if [[ $path =~ ^\.claude/hooks/[^/]+\.sh$ ]]; then
@@ -188,7 +188,7 @@ git -C "$dst" add -- .claude/settings.json
 jq -r 'to_entries[] | .key as $event | .value[] | (.matcher // "*") as $matcher
   | .hooks[] | "hook: \($event) \($matcher) \(.command)"' <<<"$common_hooks"
 
-# 5. 差分の判定
+# 5. Decide whether there is a diff
 if git -C "$dst" diff --cached --quiet; then
   echo "result: no-changes"
 else

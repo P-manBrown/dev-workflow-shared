@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 差分なしの判定
+# Detecting no changes
 source "$(dirname "$0")/helpers.sh"
 
 make_source "$WORK/src"

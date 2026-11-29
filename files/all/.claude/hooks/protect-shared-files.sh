@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse（Edit|Write|NotebookEdit）: 同期で配ったファイルへの書き込みを止める
+# PreToolUse (Edit|Write|NotebookEdit): block writes to files distributed by the sync
 set -euo pipefail
 
 input=$(cat)

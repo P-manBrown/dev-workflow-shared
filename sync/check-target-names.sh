@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# 配る先のリポジトリ名が、決めた場所の外に出ていないことを確かめる（HEAD を見る）。
-# 名前は sync/targets.txt から読む。使い方: check-target-names.sh <リポジトリの根>
+# Check that the target repository names do not appear outside the allowed places (reads HEAD).
+# The names are read from sync/targets.txt. Usage: check-target-names.sh <repo root>
 set -euo pipefail
 
 root=${1:?usage: check-target-names.sh <repo root>}
@@ -16,8 +16,8 @@ for name in "${names[@]}"; do
   patterns+=(-e "$name")
 done
 
-# 名前を書いてよい場所: 一覧のファイル、spec・plan（あとで docs/design/ へ移る物を含む）、
-# devcontainer の feature の参照、manifest の delete の repos（最初の同期が済んだら消す）
+# Places where the names may appear: the list file, specs and plans (including those that move to docs/design/ later),
+# the devcontainer feature reference, and the repos in the manifest delete (remove after the first sync)
 found=$(git -C "$root" grep -I -l -F "${patterns[@]}" HEAD -- . \
   ':(exclude)sync/targets.txt' \
   ':(exclude).claude/specs' \

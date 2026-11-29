@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 配る先の名前が決めた場所の外に出たら check-target-names.sh が落ちること
+# check-target-names.sh fails when a target name appears outside the allowed places
 source "$(dirname "$0")/helpers.sh"
 
 CHECK="$REPO_ROOT/sync/check-target-names.sh"

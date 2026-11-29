@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# このリポジトリの files/all/ と manifest の一致（HEAD を見る。コミットしてから実行する）
+# Match this repository's files/all/ against the manifest (reads HEAD; commit before running)
 source "$(dirname "$0")/helpers.sh"
 
 manifest=$(git -C "$REPO_ROOT" show HEAD:files/all/.claude/shared-files.json)

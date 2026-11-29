@@ -1,4 +1,4 @@
-# sync/tests の共通の関数。各テストから source する
+# Shared functions for sync/tests. Each test sources this file
 set -euo pipefail
 
 TESTS_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -66,7 +66,7 @@ write_file() {
   printf '%s\n' "$2" >"$1"
 }
 
-# write_rule <正本> <paths...>: shared-files.md を paths の一覧で書く
+# write_rule <source> <paths...>: write shared-files.md with the list of paths
 write_rule() {
   local file="$1/files/all/.claude/rules/shared/shared-files.md" path
   shift
@@ -91,7 +91,7 @@ FIXTURE_PATHS=(
   ".github/COMMIT_CONVENTION/**"
 )
 
-# make_source <dir>: テスト用の正本を作って commit する
+# make_source <dir>: create a test source and commit it
 make_source() {
   local src=$1
   new_repo "$src"
@@ -133,7 +133,7 @@ make_source() {
   git -C "$src" commit -q -m fixture
 }
 
-# make_target <dir>: テスト用の配る先を作って commit する
+# make_target <dir>: create a test target and commit it
 make_target() {
   local dst=$1
   new_repo "$dst"
@@ -169,7 +169,7 @@ make_target() {
   git -C "$dst" commit -q -m fixture
 }
 
-# run_sync <正本> <配る先> <名前>: 標準出力を $sync_out、終了コードを $sync_status に入れる
+# run_sync <source> <target> <name>: put stdout in $sync_out and the exit code in $sync_status
 run_sync() {
   sync_status=0
   sync_out=$(bash "$SYNC" "$1" "$2" "$3" 2>"$WORK/sync-stderr") || sync_status=$?

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# delete: repos の指定・replaced_by の保留・copy との重なり
+# delete: the repos filter, holding back replaced_by, and overlap with copy
 source "$(dirname "$0")/helpers.sh"
 
 make_source "$WORK/src"
