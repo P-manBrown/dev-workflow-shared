@@ -40,6 +40,32 @@ write_rule "$WORK/paths-dir" ".claude/shared-files.json" ".claude/rules/shared/s
 commit_all "$WORK/paths-dir"
 expect_stop "directory without /**" "$WORK/paths-dir" "paths missing in shared-files.md: .claude/skills/demo/**"
 
+make_source "$WORK/paths-order"
+write_rule "$WORK/paths-order" ".claude/rules/shared/shared-files.md" ".claude/shared-files.json" ".claude/hooks/protect-shared-files.sh" ".claude/skills/demo/**" ".github/COMMIT_CONVENTION/**"
+commit_all "$WORK/paths-order"
+expect_stop "paths in another order" "$WORK/paths-order" "not in copy order or are repeated"
+
+make_source "$WORK/paths-repeat"
+write_rule "$WORK/paths-repeat" "${FIXTURE_PATHS[@]}" ".github/COMMIT_CONVENTION/**"
+commit_all "$WORK/paths-repeat"
+expect_stop "repeated paths" "$WORK/paths-repeat" "not in copy order or are repeated"
+
+make_source "$WORK/replacement-missing"
+git -C "$WORK/replacement-missing" rm -q files/all/.claude/skills/demo/SKILL.md
+git -C "$WORK/replacement-missing" commit -q -m "remove the replacement"
+expect_stop "replaced_by missing in a copied directory" "$WORK/replacement-missing" "replaced_by missing in files/all: .claude/skills/demo/SKILL.md"
+
+make_source "$WORK/gitlink-top"
+git -C "$WORK/gitlink-top" rm -q -r files/all/.github/COMMIT_CONVENTION
+git -C "$WORK/gitlink-top" update-index --add --cacheinfo "160000,1111111111111111111111111111111111111111,files/all/.github/COMMIT_CONVENTION"
+git -C "$WORK/gitlink-top" commit -q -m "gitlink"
+expect_stop "gitlink as a copy entry" "$WORK/gitlink-top" "unsupported entry in files/all: .github/COMMIT_CONVENTION"
+
+make_source "$WORK/gitlink-nested"
+git -C "$WORK/gitlink-nested" update-index --add --cacheinfo "160000,1111111111111111111111111111111111111111,files/all/.claude/skills/demo/vendor"
+git -C "$WORK/gitlink-nested" commit -q -m "nested gitlink"
+expect_stop "gitlink inside a copied directory" "$WORK/gitlink-nested" "unsupported entry in files/all: .claude/skills/demo/vendor"
+
 rm -rf "$WORK/dst"
 make_target "$WORK/dst"
 printf '{ not json' >"$WORK/dst/.claude/settings.json"

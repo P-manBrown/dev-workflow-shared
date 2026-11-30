@@ -60,20 +60,40 @@ for path in "${copy[@]}"; do
   read -r _ type _ _ <<<"$entry"
   case $type in
     blob) expected_paths+=("$path") ;;
-    *) expected_paths+=("$path/**") ;;
+    tree)
+      expected_paths+=("$path/**")
+      # Only blobs can be copied: a gitlink (or anything else) inside the directory would be dropped from the target
+      while IFS=$'\t' read -r meta child; do
+        read -r _ child_type _ <<<"$meta"
+        [ "$child_type" = blob ] || errors+=("unsupported entry in files/all: ${child#files/all/}")
+      done < <(git -C "$src" ls-tree -r HEAD -- "files/all/$path")
+      ;;
+    *) errors+=("unsupported entry in files/all: $path") ;;
   esac
 done
+
+# A deletion held back by replaced_by must have its replacement among the files that will be copied
+while IFS= read -r replaced_by; do
+  is_covered "$replaced_by" || continue
+  [ -n "$(src_entry "$replaced_by")" ] || errors+=("replaced_by missing in files/all: $replaced_by")
+done < <(jq -r '.delete // [] | .[] | .replaced_by // empty' <<<"$manifest")
 
 rule=$(src_show "$rule_path") || die "rule not found: $rule_path"
 mapfile -t actual_paths < <(sed -n '2,/^---$/p' <<<"$rule" | sed -n 's/^  - "\(.*\)"$/\1/p')
 printf '%s\n' "${expected_paths[@]}" | sed '/^$/d' | sort -u >"$tmp_dir/expected"
 printf '%s\n' "${actual_paths[@]}" | sed '/^$/d' | sort -u >"$tmp_dir/actual"
+paths_errors=${#errors[@]}
 while IFS= read -r path; do
   errors+=("paths missing in shared-files.md: $path")
 done < <(comm -23 "$tmp_dir/expected" "$tmp_dir/actual")
 while IFS= read -r path; do
   errors+=("paths extra in shared-files.md: $path")
 done < <(comm -13 "$tmp_dir/expected" "$tmp_dir/actual")
+# The sorted lists above ignore order and repeats; the rule must list the paths once each, in copy order
+if [ "${#errors[@]}" -eq "$paths_errors" ] \
+  && [ "$(printf '%s\n' "${expected_paths[@]}")" != "$(printf '%s\n' "${actual_paths[@]}")" ]; then
+  errors+=("paths in shared-files.md are not in copy order or are repeated")
+fi
 
 settings_file="$dst/.claude/settings.json"
 if [ -f "$settings_file" ] && ! jq empty "$settings_file" >/dev/null 2>&1; then
