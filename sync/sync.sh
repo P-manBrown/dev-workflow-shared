@@ -57,15 +57,22 @@ for path in "${copy[@]}"; do
     errors+=("missing in files/all: $path")
     continue
   fi
-  read -r _ type _ _ <<<"$entry"
+  read -r mode type _ _ <<<"$entry"
   case $type in
-    blob) expected_paths+=("$path") ;;
+    blob)
+      # A symlink is also a blob for git, but only regular files can be copied
+      if [ "$mode" = 100644 ] || [ "$mode" = 100755 ]; then
+        expected_paths+=("$path")
+      else
+        errors+=("unsupported entry in files/all: $path")
+      fi
+      ;;
     tree)
       expected_paths+=("$path/**")
-      # Only blobs can be copied: a gitlink (or anything else) inside the directory would be dropped from the target
+      # Only regular files can be copied: a gitlink or symlink (or anything else) inside the directory would be dropped or copied wrongly
       while IFS=$'\t' read -r meta child; do
-        read -r _ child_type _ <<<"$meta"
-        [ "$child_type" = blob ] || errors+=("unsupported entry in files/all: ${child#files/all/}")
+        read -r child_mode child_type _ <<<"$meta"
+        { [ "$child_type" = blob ] && { [ "$child_mode" = 100644 ] || [ "$child_mode" = 100755 ]; }; } || errors+=("unsupported entry in files/all: ${child#files/all/}")
       done < <(git -C "$src" ls-tree -r HEAD -- "files/all/$path")
       ;;
     *) errors+=("unsupported entry in files/all: $path") ;;

@@ -66,6 +66,17 @@ git -C "$WORK/gitlink-nested" update-index --add --cacheinfo "160000,11111111111
 git -C "$WORK/gitlink-nested" commit -q -m "nested gitlink"
 expect_stop "gitlink inside a copied directory" "$WORK/gitlink-nested" "unsupported entry in files/all: .claude/skills/demo/vendor"
 
+make_source "$WORK/symlink-top"
+git -C "$WORK/symlink-top" rm -q files/all/.claude/hooks/protect-shared-files.sh
+git -C "$WORK/symlink-top" update-index --add --cacheinfo "120000,$(printf 'target-text' | git -C "$WORK/symlink-top" hash-object -w --stdin),files/all/.claude/hooks/protect-shared-files.sh"
+git -C "$WORK/symlink-top" commit -q -m "symlink"
+expect_stop "symlink as a copy entry" "$WORK/symlink-top" "unsupported entry in files/all: .claude/hooks/protect-shared-files.sh"
+
+make_source "$WORK/symlink-nested"
+git -C "$WORK/symlink-nested" update-index --add --cacheinfo "120000,$(printf 'target-text' | git -C "$WORK/symlink-nested" hash-object -w --stdin),files/all/.claude/skills/demo/link"
+git -C "$WORK/symlink-nested" commit -q -m "nested symlink"
+expect_stop "symlink inside a copied directory" "$WORK/symlink-nested" "unsupported entry in files/all: .claude/skills/demo/link"
+
 rm -rf "$WORK/dst"
 make_target "$WORK/dst"
 printf '{ not json' >"$WORK/dst/.claude/settings.json"
