@@ -33,6 +33,28 @@ assert_eq "own file: no output" "" "$hook_out"
 run_hook "{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"$WORK/repo/.claude/skills/doc-gardening-extra/SKILL.md\"}}"
 assert_eq "sibling with the same prefix: no output" "" "$hook_out"
 
+run_hook "{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"$WORK/repo/missing/../.claude/rules/shared/gitkeep.md\"}}"
+assert_eq "dot-dot after a missing directory: deny" deny "$(jq -r .hookSpecificOutput.permissionDecision <<<"$hook_out")"
+
+mkdir -p "$WORK/repo/other"
+ln -s "$WORK/repo/.claude/rules/shared/gitkeep.md" "$WORK/repo/other/link.md"
+run_hook "{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"$WORK/repo/other/link.md\"}}"
+assert_eq "symlink to a copied file: deny" deny "$(jq -r .hookSpecificOutput.permissionDecision <<<"$hook_out")"
+
+ln -s "../.claude/rules/shared/gitkeep.md" "$WORK/repo/other/rel-link.md"
+run_hook "{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"$WORK/repo/other/rel-link.md\"}}"
+assert_eq "relative symlink to a copied file: deny" deny "$(jq -r .hookSpecificOutput.permissionDecision <<<"$hook_out")"
+
+ln -s "$WORK/repo/.claude/rules/target-a-only.md" "$WORK/repo/other/own-link.md"
+run_hook "{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"$WORK/repo/other/own-link.md\"}}"
+assert_eq "symlink to an own file: no output" "" "$hook_out"
+
+ln -s "$WORK/repo/other/loop-b" "$WORK/repo/other/loop-a"
+ln -s "$WORK/repo/other/loop-a" "$WORK/repo/other/loop-b"
+run_hook "{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"$WORK/repo/other/loop-a\"}}"
+assert_eq "symlink loop: exit 0" 0 "$hook_status"
+assert_eq "symlink loop: no output" "" "$hook_out"
+
 new_repo "$WORK/nomanifest"
 mkdir -p "$WORK/nomanifest/.claude/rules/shared"
 run_hook "{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"$WORK/nomanifest/.claude/rules/shared/gitkeep.md\"}}"
