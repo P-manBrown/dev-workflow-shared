@@ -9,7 +9,6 @@
     {"path": ".claude/hooks/plan-worktree-check.sh", "repos": ["tascon-frontend"]},
     {"path": ".claude/skills/gh-stack", "repos": ["tascon-backend", "tascon-frontend"]},
     {"path": ".claude/skills/project-setup", "repos": ["tascon-backend", "tascon-frontend"]},
-    {"path": ".claude/skills/git-spice-workflow", "repos": ["devcontainer-features"], "replaced_by": ".claude/skills/git-spice-workflow/SKILL.md"},
     {"path": ".claude/rules/architecture-md-maintenance.md", "replaced_by": ".claude/rules/shared/architecture-md-maintenance.md"},
     {"path": ".claude/rules/claude-md-maintenance.md", "replaced_by": ".claude/rules/shared/claude-md-maintenance.md"},
     {"path": ".claude/rules/decisions-maintenance.md", "replaced_by": ".claude/rules/shared/decisions-maintenance.md"},
