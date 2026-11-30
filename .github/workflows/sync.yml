@@ -111,8 +111,28 @@ jobs:
           git -C target config user.name "${APP_SLUG}[bot]"
           git -C target config user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
           source_sha=$(git -C source rev-parse HEAD)
-          git -C target commit --quiet -m "$PR_TITLE" -m "Source: P-manBrown/dev-workflow-shared@${source_sha}"
-          git -C target push --force --quiet origin "$SYNC_BRANCH"
+          # The sync branch is rebuilt from main on every run, so a new commit would
+          # have a new hash even when nothing changed. Skip the commit and the push
+          # when the remote sync branch already has the same base and the same tree,
+          # so the open PR head is not replaced needlessly. Any failure to find that
+          # out (no remote branch, fetch error) falls back to committing and pushing.
+          staged_tree=$(git -C target write-tree)
+          up_to_date=false
+          if git -C target fetch --quiet --depth=2 origin "$SYNC_BRANCH" 2>/dev/null; then
+            remote_base=$(git -C target rev-parse --verify --quiet 'FETCH_HEAD^' || true)
+            remote_tree=$(git -C target rev-parse --verify --quiet 'FETCH_HEAD^{tree}' || true)
+            if [ -n "$remote_base" ] &&
+              [ "$remote_base" = "$(git -C target rev-parse HEAD)" ] &&
+              [ "$remote_tree" = "$staged_tree" ]; then
+              up_to_date=true
+            fi
+          fi
+          if [ "$up_to_date" = true ]; then
+            echo "sync branch is already up to date; not pushing"
+          else
+            git -C target commit --quiet -m "$PR_TITLE" -m "Source: P-manBrown/dev-workflow-shared@${source_sha}"
+            git -C target push --force --quiet origin "$SYNC_BRANCH"
+          fi
           {
             echo "Sync the shared development workflow files from P-manBrown/dev-workflow-shared."
             echo
