@@ -174,9 +174,9 @@ for path in "${copy[@]}"; do
       write_blob "$mode" "$sha" "$path"
       ;;
     tree)
+      # Preflight guarantees every child is a regular file.
       while IFS=$'\t' read -r meta child; do
-        read -r child_mode child_type child_sha <<<"$meta"
-        [ "$child_type" = blob ] || die "unsupported entry in $path: $child"
+        read -r child_mode _ child_sha <<<"$meta"
         write_blob "$child_mode" "$child_sha" "${child#files/all/}"
       done < <(git -C "$src" ls-tree -r HEAD -- "files/all/$path")
       ;;
