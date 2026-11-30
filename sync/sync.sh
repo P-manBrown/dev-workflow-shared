@@ -192,12 +192,16 @@ if [ -f "$settings_file" ]; then
   current=$(cat "$settings_file")
 fi
 mkdir -p "$dst/.claude"
+# A registration is removed only when its command names a removed path as a whole path (a directory or a file),
+# so ".claude/hooks/a.sh.backup" is kept when ".claude/hooks/a.sh" is removed
 jq --indent 2 --argjson remove "$remove_json" --argjson common "$common_hooks" '
+  def esc: gsub("(?<m>[.^$*+?()\\[\\]{}|\\\\])"; "\\\(.m)");
+  def names($c; $r): $c | test("(^|[/\"\u0027\\s])" + ($r | esc) + "($|[/\"\u0027\\s])");
   .hooks = (
     (.hooks // {})
     | with_entries(.value |= (
         map(.hooks |= map(select(
-          (.command // "") as $c | ($remove | any(. as $r | $c | contains($r))) | not
+          (.command // "") as $c | ($remove | any(. as $r | names($c; $r))) | not
         )))
         | map(select(.hooks | length > 0))
       ))
