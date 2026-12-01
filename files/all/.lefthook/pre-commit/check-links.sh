@@ -16,7 +16,6 @@ lib_dir="$script_dir/lib"
 top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$top" || exit 1
 # shellcheck source=lib/index.sh
-# shellcheck disable=SC2154
 . "$lib_dir/index.sh"
 
 load_changes
