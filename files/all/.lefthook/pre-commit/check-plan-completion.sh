@@ -95,18 +95,18 @@ for name in "${moves[@]}"; do
                | ["T", (if $h == null then . else .[:$h] end), (if $h == null then "" else .[$h + 1:] end)] | join("\u001f")
              end
          end),
-      (if ($before | plan_section_lines("Verification"; ["結果", "根拠"]))
-          != ($after | plan_section_lines("Verification"; ["結果", "根拠"]))
-       then e("Verification differs from the active plan apart from 結果:/根拠: lines")
+      (if ($before | plan_section_lines("Post-merge Checks"; ["結果", "根拠"]))
+          != ($after | plan_section_lines("Post-merge Checks"; ["結果", "根拠"]))
+       then e("Post-merge Checks differs from the active plan apart from 結果:/根拠: lines")
        else empty end),
       ($after | post_merge_items | to_entries[]
        | (.key + 1) as $n | .value.records as $r
        | ([$r[] | select(.kind == "結果")]) as $result
        | ([$r[] | select(.kind == "根拠")]) as $basis
        | (if ($result | length) != 1 or (["満たす", "満たさない", "未確認"] | index($result[0].value)) == null
-          then e("post-merge item \($n) needs exactly one 結果: 満たす, 満たさない or 未確認") else empty end),
+          then e("Post-merge Checks item \($n) needs exactly one 結果: 満たす, 満たさない or 未確認") else empty end),
          (if ($basis | length) != 1 or $basis[0].value == ""
-          then e("post-merge item \($n) needs exactly one non-empty 根拠:") else empty end))')
+          then e("Post-merge Checks item \($n) needs exactly one non-empty 根拠:") else empty end))')
 done
 
 # Rule 4: other changes to plans keep what HEAD had.
@@ -142,7 +142,7 @@ for path in "${!change[@]}"; do
           | ("結果", "根拠") as $k
           | select($kinds | index($k))
           | if ([$pn[$i] // {records: []} | .records[] | select(.kind == $k)] | length) != 1
-            then "post-merge item \($i + 1) lost its \($k): line" else empty end)
+            then "Post-merge Checks item \($i + 1) lost its \($k): line" else empty end)
        else empty end)')
 done
 
