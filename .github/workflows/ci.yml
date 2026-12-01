@@ -6,9 +6,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,17 +25,22 @@ jobs:
 
       - name: Run the tests of the shared scripts
         run: |
+          # List first so that a failing git ls-files fails the step
+          # instead of looking like "no tests".
+          list=$RUNNER_TEMP/shared-tests.list
+          git ls-files -z -- ':(glob)files/all/**/tests/run.sh' >"$list"
           status=0
           while IFS= read -r -d '' script; do
             printf '# %s\n' "$script"
             bash "$script" || status=1
-          done < <(git ls-files -z -- ':(glob)files/all/**/tests/run.sh')
+          done <"$list"
           exit "$status"
 
   checks:
     needs: [test]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Fail unless every needed job succeeded
         env:
