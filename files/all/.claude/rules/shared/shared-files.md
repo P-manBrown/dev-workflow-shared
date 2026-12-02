@@ -21,11 +21,13 @@ paths:
   - ".lefthook/pre-commit/check-plan-completion.sh"
   - ".lefthook/pre-commit/check-links.sh"
   - ".lefthook/pre-commit/lib/index.sh"
-  - ".claude/skills/plan-completion/scripts/lib/markdown.jq"
+  - ".claude/skills/plan-completion/**"
   - ".github/pull_request_template.md"
   - ".github/ISSUE_TEMPLATE/task.md"
   - ".github/COMMIT_CONVENTION/**"
   - ".lefthook/pre-commit/tests/**"
+  - ".claude/hooks/plan-completion-trigger.sh"
+  - ".claude/hooks/tests/**"
 ---
 
 # 同期で配る共通ファイル
