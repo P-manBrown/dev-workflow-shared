@@ -2,6 +2,7 @@
 # Registering hooks into settings.json
 source "$(dirname "$0")/helpers.sh"
 
+# shellcheck disable=SC2016
 protect='bash "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-shared-files.sh"'
 
 make_source "$WORK/src"
