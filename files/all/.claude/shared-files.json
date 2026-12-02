@@ -24,7 +24,8 @@
     ".claude/skills/plan-completion/scripts/lib/markdown.jq",
     ".github/pull_request_template.md",
     ".github/ISSUE_TEMPLATE/task.md",
-    ".github/COMMIT_CONVENTION"
+    ".github/COMMIT_CONVENTION",
+    ".lefthook/pre-commit/tests"
   ],
   "delete": [
     {"path": ".claude/skills/execution-plan", "repos": ["tascon-frontend"]},
