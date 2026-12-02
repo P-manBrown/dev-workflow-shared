@@ -1,0 +1,19 @@
+{
+  "config": {
+    "MD001": {
+      "front_matter_title": ""
+    },
+    "MD013": false,
+    "MD033": false,
+    "MD041": false,
+    "MD060": false
+  },
+  "ignores": [
+    "**/node_modules/**",
+    ".claude/memory/**",
+    ".claude/worktrees/**",
+    ".gc-artifacts/**",
+    ".gc/**",
+    ".beads/**"
+  ]
+}

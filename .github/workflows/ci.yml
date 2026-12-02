@@ -65,8 +65,22 @@ jobs:
           git ls-files -z -- '*.sh' >"$list"
           xargs -0 --no-run-if-empty "$shellcheck" <"$list"
 
+  markdownlint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run markdownlint
+        uses: DavidAnson/markdownlint-cli2-action@696eb3f2509270d7b882d2aa68347bc676e7af34 # v25.0.0
+        with:
+          globs: "**/*.{md,markdown}"
+
   checks:
-    needs: [test, shellcheck]
+    needs: [test, shellcheck, markdownlint]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
