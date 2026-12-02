@@ -336,7 +336,7 @@ hook と `markdown.jq`（段 1、方式 V1）: 一時の git リポジトリに�
 | 7（今ある計画） | 今ある計画が完了の処理と hook を通る | このリポジトリの計画 `.claude/plans/active/hooks-authoring-autofix.md`（直さなくても通る。下の「確かめた文脈」） | tascon-backend・tascon-frontend の active の計画 |
 | 8 | tascon-frontend の置き場 | なし | tascon-frontend の `.claude/plans/`・`.claude/specs/` |
 
-### 制約
+### 設計の制約
 
 - 下の PR（#1〜#16、#18）のブランチは変えない。人がレビュー中に push することがあるので、作業と確かめは origin の今の先端を含む木で行い、人のコミットを消さない（事実 (2)）
 - PR #18 を出す段で、上流が土台のブランチに設定されていたために git-spice が #16 のブランチへ push する事故が 2 回あった（事実 (3)）。新しいブランチの上流を確かめてから push する
@@ -560,7 +560,7 @@ artifact root に `handoff.md` として書き、部分 dws-k4ns の notes に�
 13. 引き継ぎ（`handoff.md`）があり、配る先ごとの直しと同期との前後、dws-4a44 と City への注意を含む。原文の 5 について、共通の git-spice-workflow で消す項（48 行の判定、Testing の判定の結果の文、マージの前提の判定の項）と、このリポジトリ自身の Skill にも同じ項が残っていること（変えるかと比較テストの形は mayor が決めること）を含む
 14. 比較テストで差が出なかったために取り消した変更があるときは、その変更・プロンプト・変更前と変更後の結果・満たせなくなった受け入れ基準の番号が、計画の Decision Log と bead の notes にあり、mayor にメールで知らせてある。取り消した変更が無いときは、そのことが bead の notes にある
 
-### 仮定（autonomous のため人に聞かずに置いた物）
+### 設計での仮定（autonomous のため人に聞かずに置いた物）
 
 - A1: 原文の 5 の相手は「共通の git-spice-workflow」で、土台の `files/all/` に無い。mayor の notes の事実 (1)（直す相手が土台に無い物は、何が無かったかと移した後にどこをどう直すかを引き継ぎに書く）に従い、引き継ぎだけにする。このリポジトリ自身の `.claude/skills/git-spice-workflow/SKILL.md` は共通の物ではないので変えない。同じ項が残っていることは引き継ぎで mayor に知らせる（iteration 2 で承認の段の R1 に沿って改めた）
 - A2: 原文の 6 は配る物（共通のルールと共通の PR テンプレート）の話とみる。このリポジトリ自身の spec・計画の置き場（`.claude/specs/`・`.claude/plans/`）と、このリポジトリ自身の PR テンプレートは変えない。置き場は `sync/check-target-names.sh` と `shared-files-source.md` も前提にしている
@@ -582,4 +582,3 @@ artifact root に `handoff.md` として書き、部分 dws-k4ns の notes に�
 - iteration 2 の判定 iterate の R5・R6 を当てた。R5 で、比較テストで差が出なかった変更を、リポジトリのルール（claude-md-maintenance の手順 6）に従って取り消し、依頼との食い違いは推測で埋めずに記録して mayor に知らせる形に決めた（mayor の notes の事実 (1)・(5) の後段）。ルールと受け入れ基準のどちらを取るかを、実装者に残していない。R6 で、見た物の時刻を分まで書いた
 - 文脈で決まりきらない点は A1〜A7 に置いた。どれも依頼の文と到達点に沿う方を採っている。外れた時の害は小さい（文の直しか、引き継ぎの追記で戻せる）
 - 方式は M1・V1・S1 を推す。M2・V2 は AGENTS.md の「シンプル最優先」と mayor の「移しを先取りしない」に反する。S2 は依頼の「関心事ごと」に反する
-

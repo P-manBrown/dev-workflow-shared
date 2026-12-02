@@ -386,22 +386,22 @@ Expected: `rule-reverted`。Task 1 の hook と `markdown.jq`、Task 4 の PR �
 
 1. この artifact（`$ART/implementation-plan.md`）の末尾に Decision Log の節が無ければ足し、項目を 1 つ足す:
 
-```bash
-PLAN=$ART/implementation-plan.md
-grep -qx '## Decision Log' "$PLAN" || printf '\n%s Decision Log\n\n' '##' >> "$PLAN"
-cat >> "$PLAN" <<'EOF'
-- 段 <N>（原文の <番号>）のルールの変更を取り消した（<差が出なかった / 比較テストを行えなかった>）。取り消した文: <C2 の段 <N> の台本が足す・消す文>。プロンプト: <Task の「比較テストの値」のプロンプト>。変更前の結果: <要点>。変更後の結果: <要点>。満たせなくなった受け入れ基準: <番号>。記録: `.gc-artifacts/plans-rules-repo-owned-only/comparison/stage-<N>/`
-EOF
-```
+   ```bash
+   PLAN=$ART/implementation-plan.md
+   grep -qx '## Decision Log' "$PLAN" || printf '\n%s Decision Log\n\n' '##' >> "$PLAN"
+   cat >> "$PLAN" <<'EOF'
+   - 段 <N>（原文の <番号>）のルールの変更を取り消した（<差が出なかった / 比較テストを行えなかった>）。取り消した文: <C2 の段 <N> の台本が足す・消す文>。プロンプト: <Task の「比較テストの値」のプロンプト>。変更前の結果: <要点>。変更後の結果: <要点>。満たせなくなった受け入れ基準: <番号>。記録: `.gc-artifacts/plans-rules-repo-owned-only/comparison/stage-<N>/`
+   EOF
+   ```
 
-<…> は、その場の事実で埋める（この artifact に書くのは実装の段で、計画の文の空欄ではない）。満たせなくなる受け入れ基準: 段 1 は 2・3（ルールの `Verification` の文が残る）、段 2 は 2、段 3 は 1、段 4 は 4。段 1 を取り消したときは「ルールが `Post-merge Checks` を書かないまま hook がその節を読む形になる」も書く。
+   <…> は、その場の事実で埋める（この artifact に書くのは実装の段で、計画の文の空欄ではない）。満たせなくなる受け入れ基準: 段 1 は 2・3（ルールの `Verification` の文が残る）、段 2 は 2、段 3 は 1、段 4 は 4。段 1 を取り消したときは「ルールが `Post-merge Checks` を書かないまま hook がその節を読む形になる」も書く。
 
 2. bead の notes（自分の bead と `SA`）に同じ中身を日本語で書く
 3. mayor に知らせる（1 回）:
 
-```bash
-gc mail send mayor -s "dev-workflow-shared dws-y628: 段 <N>（原文の <番号>）のルールの変更を比較テストで取り消した" -m "何が起きたか: <自分の bead>（build dws-y628、依頼 gc-r249 の部分 dws-k4ns）で、共通の plans-maintenance.md の段 <N> の変更を、比較テストで <差が出なかった / 行えなかった> ため取り消した。取り消した文: <…>。プロンプト: <…>。変更前: <…>。変更後: <…>。満たせなくなった受け入れ基準: <番号>。<段 1 なら: hook と markdown.jq の変更は残したので、ルールが Post-merge Checks を書かないまま hook がその節を読む。> <ブランチを作らなかったなら: 段 <N> のブランチは作っていない。> 記録: .gc-artifacts/plans-rules-repo-owned-only/comparison/stage-<N>/。なぜ: claude-md-maintenance の手順 6（差が出ない変更は取り消す）と、依頼の受け入れ基準の食い違い。次にすること: 依頼の原文の <番号> をどう満たすかを決めてほしい。ほかの段は続けている。"
-```
+   ```bash
+   gc mail send mayor -s "dev-workflow-shared dws-y628: 段 <N>（原文の <番号>）のルールの変更を比較テストで取り消した" -m "何が起きたか: <自分の bead>（build dws-y628、依頼 gc-r249 の部分 dws-k4ns）で、共通の plans-maintenance.md の段 <N> の変更を、比較テストで <差が出なかった / 行えなかった> ため取り消した。取り消した文: <…>。プロンプト: <…>。変更前: <…>。変更後: <…>。満たせなくなった受け入れ基準: <番号>。<段 1 なら: hook と markdown.jq の変更は残したので、ルールが Post-merge Checks を書かないまま hook がその節を読む。> <ブランチを作らなかったなら: 段 <N> のブランチは作っていない。> 記録: .gc-artifacts/plans-rules-repo-owned-only/comparison/stage-<N>/。なぜ: claude-md-maintenance の手順 6（差が出ない変更は取り消す）と、依頼の受け入れ基準の食い違い。次にすること: 依頼の原文の <番号> をどう満たすかを決めてほしい。ほかの段は続けている。"
+   ```
 
 4. 取り消しでこの Task の変更が何も残らない（Task 2・3）ときは、C8 へ進む
 
@@ -856,7 +856,7 @@ C7 のとおり `$ART/testing/stage-1.md` を書く（`top: feat/plan-post-merge
 
 **Acceptance criteria:**
 
-- 比較テストで差が出たとき: ルールの「構成」に並びの文が無く、`- `Decision Log`の節を持つ` の箇条があり、「各セクションの用途」に `Summary`・`Current System`・`Proposed Implementation`・`Non-Goals` の項が無い。`Summary`・`Current System`・`Proposed Implementation`・`Non-Goals`・`Verification` の名前がルールに無い（段 1 を取り消していなければ。受け入れ基準 2）。ブランチ `docs/plans-drop-required-sections` が `PARENT` の上にあり、コミット済み
+- 比較テストで差が出たとき: ルールの「構成」に並びの文が無く、行頭の `-` と空白に続けて `Decision Log` の節を持つ、という文 の箇条があり、「各セクションの用途」に `Summary`・`Current System`・`Proposed Implementation`・`Non-Goals` の項が無い。`Summary`・`Current System`・`Proposed Implementation`・`Non-Goals`・`Verification` の名前がルールに無い（段 1 を取り消していなければ。受け入れ基準 2）。ブランチ `docs/plans-drop-required-sections` が `PARENT` の上にあり、コミット済み
 - 差が出なかったとき・行えないとき: C4 の記録・知らせがあり、C8 でブランチが無く、`stage-2.md` の 1 行目が `top: <PARENT>`（受け入れ基準 9・14）
 - 比較テストの記録が `stage-2.md` と `comparison/stage-2/` にある
 
@@ -890,7 +890,7 @@ Expected の差分（段 1 を残したとき）:
 -- `Non-Goals`: そのplanで扱わないことを記録する
 ```
 
-段 1 のルールの変更を取り消していたときは、足す箇条が `- `Verification`、`Decision Log`の節を持つ` になり、`Post-merge Checks` の箇条は無い（台本がそう当てる）。
+段 1 のルールの変更を取り消していたときは、足す箇条が 行頭の `-` と空白に続けて `Verification`、`Decision Log` の節を持つ、という文 になり、`Post-merge Checks` の箇条は無い（台本がそう当てる）。
 
 - [ ] **Step 3: 比較テストを行い、判定する**
 
