@@ -17,7 +17,8 @@ for name in "${names[@]}"; do
 done
 
 # Places where the names may appear: the list file, specs and plans (including those that move to docs/design/ later),
-# the devcontainer feature reference, and the repos in the manifest delete (remove after the first sync)
+# the devcontainer feature reference, and the repos in the manifest delete and in its copy synced into this repository
+# (remove after the first sync)
 found=$(git -C "$root" grep -I -l -F "${patterns[@]}" HEAD -- . \
   ':(exclude)sync/targets.txt' \
   ':(exclude).claude/specs' \
@@ -26,6 +27,7 @@ found=$(git -C "$root" grep -I -l -F "${patterns[@]}" HEAD -- . \
   ':(exclude).devcontainer.json' \
   ':(exclude).devcontainer-lock.json' \
   ':(exclude)files/all/.claude/shared-files.json' \
+  ':(exclude).claude/shared-files.json' \
   | sed 's/^HEAD://') || true
 
 if [ -n "$found" ]; then

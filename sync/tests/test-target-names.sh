@@ -26,6 +26,19 @@ commit_all "$WORK/fixture"
 run_check "$WORK/fixture"
 assert_eq "names in the list, specs and plans are allowed" 0 "$check_status"
 
+write_file "$WORK/fixture/.claude/shared-files.json" '{"delete": [{"path": ".claude/old.md", "repos": ["target-a"]}]}'
+commit_all "$WORK/fixture"
+run_check "$WORK/fixture"
+assert_eq "a name in the manifest copied to the root .claude/shared-files.json is allowed" 0 "$check_status"
+
+write_file "$WORK/fixture/sub/.claude/shared-files.json" '{"delete": [{"path": ".claude/old.md", "repos": ["target-a"]}]}'
+commit_all "$WORK/fixture"
+run_check "$WORK/fixture"
+assert_eq "a name in a .claude/shared-files.json below the root fails" 1 "$check_status"
+assert_contains "the nested manifest is reported" "$check_err" "sub/.claude/shared-files.json"
+git -C "$WORK/fixture" rm -q sub/.claude/shared-files.json
+commit_all "$WORK/fixture"
+
 write_file "$WORK/fixture/docs/guide.md" 'sync to target-a'
 commit_all "$WORK/fixture"
 run_check "$WORK/fixture"
