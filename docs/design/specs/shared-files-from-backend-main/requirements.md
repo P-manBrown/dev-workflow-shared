@@ -204,3 +204,47 @@ tascon-backend の main には、どのリポジトリでも使える Skill・�
 - OQ-4: 3-3 と claude-md-maintenance の「理由・経緯は書かない」の食い違い（設計の仮定 A7）は、PR のレビューで人が確かめる
 
 設計の判断の仮定 A1〜A9 は元の設計の「承認の根拠」と bead dws-6qtz の notes にある。この要件はそれらに従う。
+
+## 各リポジトリへの引き継ぎ
+
+共通の版（`files/all/`）から外した部分と、配る先のリポジトリが独自に持つ必要がある物。原文の 1 の各 PR の Notes がこの節を指す。項目ごとに、外した所、各リポジトリが独自に持つ物、共通の版がそれをどう指すかを書く。移す物を読む時に見つけた項目は、その PR でこの節に足す。
+
+### git-spice-workflow の `has_many` の例
+
+- 外した所: `.claude/skills/git-spice-workflow/SKILL.md` の「コミット内容ルール」の「新設したprivateメソッドやassociation（`has_many`等）」
+- 各リポジトリが独自に持つ物: tascon-backend は、要ればその言語の例を独自のルール・Skill に持つ。tascon-frontend・devcontainer-features は無し
+- 共通の版の指し方: 言語に依らない言い方（「新設した非公開の関数・メソッドや、データの関連の定義」）で同じ決まりを書く。独自の物は指さない
+
+### git-spice-workflow のマージの前提の設定
+
+- 外した所: 同じ SKILL.md の「スタックPRのマージ」の「前提」の「ネイティブのスタックとマージのコマンドの設定は、`.devcontainer/postCreateCommand.sh`がコンテナを作るときに入れている」
+- 各リポジトリが独自に持つ物: コンテナを作るときに、GitHub のネイティブのスタック（`spice.forge.github.stacks`）、git-spice のマージのコマンド（`spice.experiment.merge`）、squash でのマージ（`spice.merge.method`）の git の設定を入れる。tascon-backend は `.devcontainer/postCreateCommand.sh` で入れている。tascon-frontend・devcontainer-features には無いので、同期の前か同時に足す
+- 共通の版の指し方: 設定がそのリポジトリの git の設定に入っていることを確かめるとだけ書き、どこで入れるかは書かない
+
+### code-comments の `paths`
+
+- 外した所: `.claude/rules/code-comments.md` の `paths`（`app/**`・`config/**`・`db/**`・`lib/**`・`spec/**`・`bin/**`・`.claude/hooks/**`・`.lefthook/**`・`.devcontainer/**`）
+- 各リポジトリが独自に持つ物: 無い。共通の版はパスの無い（常に読み込む）ルールにした
+- 共通の版の指し方: 指す物は無い。元の道のルールは同期の `delete`（`replaced_by`）で消える
+
+### 同期で消える配る先の独自の中身
+
+- devcontainer-features の `.github/workflows/semantic-pull-request.yml` の `language` ジョブ（PR のタイトル・本文に日本語が無いかの確かめ）: 同期で共通の版に置き換わって消える。同期の前に、別の名前の独自のワークフローへ移す
+- devcontainer-features の `.claude/skills/git-spice-workflow/` の、PR へのコメント・レビュー・閉じるときのコメントの言語の決まり、PR テンプレートが無い前提の本文の構成、コミットの形式の直書き: 同期で共通の版に置き換わって消える。要れば独自のルールへ移す
+- tascon-frontend の `.github/ISSUE_TEMPLATE/bug.yml` のブラウザの言葉の placeholder（ページ・ボタン・ブラウザの版）: 同期で道具に依らない言葉の版に置き換わる。独自のテンプレートの直しとして持つか、共通の版で足りるかを決める
+- tascon-frontend の `.claude/skills/git-spice-workflow/` の古い版（`execution-plan`・常に最上段に積む・コミットの英語の決まりの直書き・「新設した関数・コンポーネント・型等」の例）: 共通の版に置き換わる。独自に持つ物は無い
+
+### `bin/bundle exec rspec` の 1 行
+
+- tascon-backend の main（90cd2fc）の git-spice-workflow には無い。マージの前のテストは「CI のチェックがすべて成功している」で確かめる。分ける物は無い
+
+### Related Documents の確かめと同期の PR
+
+- `.github/workflows/related-documents.yml` は、配る先のすべての PR で `check-pr-body.sh` を走らせる（dependabot の PR だけを除く）。同期の GitHub App が作る同期の PR の本文には `### Related Documents` が無いので、この確かめが落ちる。tascon-backend には今もこのワークフローがあるので、最初の同期の PR から同じことが起きる
+- 直し方（同期の PR の本文に `- Plan: N/A`・`- Spec: N/A` を足す、ワークフローで同期の App の PR を除く等）は、この依頼の範囲の外。人が決める
+
+### plan-completion の見出しと注記
+
+- 外した所: backend の版の `.claude/skills/plan-completion/SKILL.md` の `Validation and Acceptance`（3 か所）。共通の版は `Verification` と書く。共通の版の `scripts/lib/markdown.jq` は、土台の版（先に確かめを作った配る先と共用する版）を残した
+- 各リポジトリが独自に持つ物: 計画の見出しが `Validation and Acceptance` の配る先は、計画の見出しを `Verification` に揃えるか、独自に判定の見出しを持つかを決める。共通の版の判定は `Verification` を読む
+- 共通の版の指し方: 指す物は無い。SKILL.md の markdownlint の MD038 の注記（`<!-- markdownlint-disable MD038 -->`）と、スクリプトの ShellCheck の注記を足した。配る先の lint の設定には依らない
