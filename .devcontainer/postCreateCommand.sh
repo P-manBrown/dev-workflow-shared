@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -eu
 
+echo 'Setting up Git...'
+# Stop git-spice from adding its stack navigation comment to pull requests.
+# .git/config is shared by every worktree, so setting it once here is enough.
+git config --local spice.submit.navigationComment false
+
 echo 'Setting up GitHub CLI...'
 # ~/.config/gh is a named volume; Docker creates its mount point owned by root.
 sudo chown -R "$(whoami)" "${HOME}/.config/gh"
