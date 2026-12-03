@@ -33,6 +33,8 @@ paths:
   - ".claude/rules/shared/code-comments.md"
   - ".claude/rules/shared/lefthook-ci-placement.md"
   - ".github/ISSUE_TEMPLATE/bug.yml"
+  - ".github/workflows/semantic-pull-request.yml"
+  - ".github/workflows/related-documents.yml"
 ---
 
 # 同期で配る共通ファイル
