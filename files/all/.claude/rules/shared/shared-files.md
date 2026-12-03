@@ -29,6 +29,7 @@ paths:
   - ".claude/hooks/plan-completion-trigger.sh"
   - ".claude/hooks/tests/**"
   - ".claude/skills/git-spice-workflow/**"
+  - ".claude/skills/review-walkthrough/**"
 ---
 
 # 同期で配る共通ファイル

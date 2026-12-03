@@ -28,7 +28,8 @@
     ".lefthook/pre-commit/tests",
     ".claude/hooks/plan-completion-trigger.sh",
     ".claude/hooks/tests",
-    ".claude/skills/git-spice-workflow"
+    ".claude/skills/git-spice-workflow",
+    ".claude/skills/review-walkthrough"
   ],
   "delete": [
     {"path": ".claude/skills/execution-plan", "repos": ["tascon-frontend"]},
