@@ -30,6 +30,7 @@ paths:
   - ".claude/hooks/tests/**"
   - ".claude/skills/git-spice-workflow/**"
   - ".claude/skills/review-walkthrough/**"
+  - ".claude/rules/shared/code-comments.md"
 ---
 
 # 同期で配る共通ファイル
