@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: check-pr-body.sh --body-file <path>
 # Checks the "### Related Documents" section of a pull request body against
-# the format in the plan-completion skill. Reads only the given file.
+# the format in the git-spice-workflow skill. Reads only the given file.
 # Output (stdout): one line per problem. With GITHUB_ACTIONS=true, as GitHub
 # workflow commands (::error::, ::warning::); otherwise "error: " and
 # "warning: " lines.
