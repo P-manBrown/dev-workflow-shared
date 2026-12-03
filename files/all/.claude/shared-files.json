@@ -29,7 +29,8 @@
     ".claude/hooks/plan-completion-trigger.sh",
     ".claude/hooks/tests",
     ".claude/skills/git-spice-workflow",
-    ".claude/skills/review-walkthrough"
+    ".claude/skills/review-walkthrough",
+    ".claude/rules/shared/code-comments.md"
   ],
   "delete": [
     {"path": ".claude/skills/execution-plan", "repos": ["tascon-frontend"]},
@@ -43,6 +44,7 @@
     {"path": ".claude/rules/plans-maintenance.md", "replaced_by": ".claude/rules/shared/plans-maintenance.md"},
     {"path": ".claude/rules/tech-debt-maintenance.md", "replaced_by": ".claude/rules/shared/tech-debt-maintenance.md"},
     {"path": ".claude/rules/hooks-authoring.md", "replaced_by": ".claude/rules/shared/hooks-authoring.md"},
-    {"path": ".claude/rules/scripts-authoring.md", "replaced_by": ".claude/rules/shared/scripts-authoring.md"}
+    {"path": ".claude/rules/scripts-authoring.md", "replaced_by": ".claude/rules/shared/scripts-authoring.md"},
+    {"path": ".claude/rules/code-comments.md", "replaced_by": ".claude/rules/shared/code-comments.md"}
   ]
 }
