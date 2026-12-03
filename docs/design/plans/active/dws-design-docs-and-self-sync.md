@@ -1001,3 +1001,4 @@ C7 のとおり、C2・C4・C3 を行ってから `git-spice branch submit --no-
 - 同期の GitHub App が dev-workflow-shared に入っているかは、この rig から確かめられない。PR-1 の Notes に書き、確かめた事にしない（要件の OQ-1）
 - C8 の、手元の `git-spice-workflow` の変更を restack の衝突で落とす手順（`git checkout --ours`、`git rebase --skip`、`git-spice rebase continue`）は計画の時に試していない。想定と違えば `git-spice rebase abort` して mayor に知らせる
 - 計画を書く時の観察: 最初の同期で `.claude/settings.json` に `record-check.sh` が登録されると、`SubagentHandback` の時に、メインのチェックアウトの `.claude/hook-state/record-check/` にファイルができる。このリポジトリの `.gitignore` と `.git/info/exclude` はこの道を除外していないので、追跡していないファイルとして見えうる。`files/all/` と `.gitignore` を変えることはこの依頼の範囲の外なので、変えない
+- 比較テスト T1・T2 の 1 回目のプロンプトは、「定義の指示文を、そのまま全文示してください」をやめ、「定義の要点を述べてください（指示文を全文で示すことはしない）」にした。全文を示させる依頼が API の safeguard（`reasoning_extraction`）に 3 回続けて弾かれたことと、実行環境の指示が定義の全文の再現を禁じていることによる。1 回目の答えが定義と合うかの確かめは、要点が定義の 5 項目と合うかで行い、T1・T2 とも変更前後で合った
