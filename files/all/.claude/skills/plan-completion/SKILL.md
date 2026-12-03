@@ -1,20 +1,11 @@
 ---
 name: plan-completion
-description: 計画（`docs/design/plans/`）の完了を判定し、完了した計画の完了の処理を行うスキル。「計画は完了した？」「完了の処理をして」等の指示があった場合、git-spiceのマージのコマンド（`git-spice branch merge`・`git-spice downstack merge`等）の後に完了の処理を促された場合に加え、計画の段のPRのRelated Documentsの印を書く場合にも使用する。
+description: 計画（`docs/design/plans/`）の完了を判定し、完了した計画の完了の処理を行うスキル。「計画は完了した？」「完了の処理をして」等の指示があった場合と、git-spiceのマージのコマンド（`git-spice branch merge`・`git-spice downstack merge`等）の後に完了の処理を促された場合に使用する。
 ---
 
 # plan-completion
 
 計画の完了を、PR本文のRelated DocumentsのPlan行とGitHubのPRの状態だけで判定し、完了した計画の完了の処理を行う。スクリプトは`scripts/`にある。
-
-## PR本文のRelated Documentsの印
-
-<!-- markdownlint-disable-next-line MD038 -->
-- 計画の段のPRは、本文の`### Related Documents`に、その計画と設計を指す行を書く。形は`- ` + （印を付けるときだけ✅と半角の空白1つ） + `Plan: ` + リポジトリの根からのパス（Specも同じ形）
-- ✅はPlan行にだけ付け、計画を最後まで終えたPR（計画の最後の段の、いちばん上のPR）に付ける。完了の処理のPRを含め、ほかのPRのPlan行には付けない
-- Spec行には印を付けない。パスは設計のパス
-- 計画・設計が無いPRは、パスに`N/A`と書く（`- Plan: N/A`・`- Spec: N/A`）。行は省かない
-- 取りやめたPRが計画を指したまま閉じていると、その計画は完了にならない。人が確かめて、そのPRの本文の印を直す
 
 ## 判定
 
@@ -24,6 +15,8 @@ description: 計画（`docs/design/plans/`）の完了を判定し、完了し�
 - 4: `missing_marker`・`unreadable`をユーザーに知らせる。PRの本文は自動で直さない（✅を付けるべきPRか、取りやめたPRかは人が確かめる）。`completed`の計画の完了の処理は進めてよい
 - 3: GitHubの読み取りが揃わなかった。完了の処理をせず、時間をおいて判定をやり直す
 - 2・1: 呼び方の誤り・内部の誤り。原因を直して判定をやり直す
+
+取りやめたPRが計画を指したまま閉じていると、その計画は完了にならない。人が確かめて、そのPRの本文の印を直す。
 
 ## 完了の処理
 
@@ -43,7 +36,7 @@ description: 計画（`docs/design/plans/`）の完了を判定し、完了し�
 6. 計画を`docs/design/plans/active/`から`docs/design/plans/completed/`へ同じ名前で移し、「完了の記録の書き方」のとおり記録を書き足す。設計（`docs/design/`のうち`docs/design/plans/`以外）は移さない。completedの計画は削除せず、実装判断の根拠として保持し続ける
 7. 結果をユーザーへ報告する。手順ごとに、実施内容・判定と根拠・未実施の事項を示す。手順1は項目ごと、手順2・3は洗い出した候補ごとの扱いを全件示す
 
-完了の処理の変更は、`git-spice-workflow` skillのブランチ作成ルールに従って切ったブランチでコミットし、PRにする。そのPRのRelated Documentsは`- Plan: docs/design/plans/completed/<name>.md`と、その計画の設計があれば`- Spec: <設計のパス>`、無ければ`- Spec: N/A`にする。
+完了の処理の変更は、`git-spice-workflow` skillでコミットし、PRにする。そのとき、完了の処理のPRであることと、Planが`docs/design/plans/completed/<name>.md`の計画を指すことを渡す。
 
 ## 完了の記録の書き方
 
