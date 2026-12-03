@@ -1,6 +1,6 @@
 # 自動の直しの決まりを共通のhooks-authoring.mdに書く
 
-Spec: .claude/specs/hooks-authoring-autofix.md
+Spec: docs/design/specs/hooks-authoring-autofix/
 
 ## Context/Purpose
 
@@ -9,7 +9,7 @@ Spec: .claude/specs/hooks-authoring-autofix.md
 - 変えるファイルはこのルールだけ。manifest（`files/all/.claude/shared-files.json`）と`shared-files.md`のpathsは、ファイルの道が変わらないので直さない
 - 作業は`docs/hooks-authoring-autofix`ブランチで、スタックの`feat/shared-github-templates`の上に積む。1コミットで入れる
 - ルールの変更なので、AGENTS.mdの手順に従い、tascon-backendのclaude-md-maintenanceの手順で比較テストをしてから入れる。差が出なかった項目は入れない
-- 設計は`.claude/specs/hooks-authoring-autofix.md`。決めたのは、方式A（「自動の直し」の節を足し、`paths`にGitのhook（`.lefthook/**`・`lefthook.yml`）を足す）と、方式D2（共通の写しが配る先のmainより古いことは直さず、新しい文を配る先の今の文と重ならず食い違わないように書く）
+- 設計は`docs/design/specs/hooks-authoring-autofix/design-candidate.md`。決めたのは、方式A（「自動の直し」の節を足し、`paths`にGitのhook（`.lefthook/**`・`lefthook.yml`）を足す）と、方式D2（共通の写しが配る先のmainより古いことは直さず、新しい文を配る先の今の文と重ならず食い違わないように書く）
 
 ## Decision Log
 
