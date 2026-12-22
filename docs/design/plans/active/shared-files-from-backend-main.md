@@ -218,6 +218,7 @@ manifest の `copy` には、既存の項目の順を変えずに、Task ごと�
 ### Task 1: 文書 — 仕様と計画（`docs/shared-files-from-backend-main`）
 
 **Files:**
+
 - Create: `.claude/specs/shared-files-from-backend-main.md`
 - Create: `.claude/plans/active/shared-files-from-backend-main.md`
 
@@ -369,6 +370,7 @@ C6 のとおり `pr-bodies/01-docs-shared-files-from-backend-main.md` を書く�
 ### Task 2: 1-G — pre-commit の台本の試し（`test/shared-pre-commit-tests`）
 
 **Files:**
+
 - Create: `files/all/.lefthook/pre-commit/tests/helpers.sh`・`run.sh`・`test-check-links.sh`・`test-check-plan-completion.sh`・`fixtures/decision.txt`・`fixtures/plan-active.txt`・`fixtures/plan-completed.txt`
 - Modify: `files/all/.claude/shared-files.json`、`files/all/.claude/rules/shared/shared-files.md`
 
@@ -439,6 +441,7 @@ Expected: ShellCheck `exit=0`。試しは最後に `0 test file(s) failed`、`ex
   ],
 ```
 
+<!-- markdownlint-disable-next-line MD038 -->
 `files/all/.claude/rules/shared/shared-files.md` の `paths` の `  - ".github/COMMIT_CONVENTION/**"` の次の行に `  - ".lefthook/pre-commit/tests/**"` を足す。
 
 - [ ] **Step 6: コミットして確かめる**
@@ -462,6 +465,7 @@ C4 を 7 ファイルで行う。`helpers.sh` の `mktemp -d` は POSIX でな�
 ### Task 3: 1-B — plan-completion の全体と hook（`feat/shared-plan-completion`）
 
 **Files:**
+
 - Create: `files/all/.claude/skills/plan-completion/SKILL.md`、`scripts/check-pr-body.sh`・`find-completion-pr.sh`・`judge-completion.sh`、`scripts/lib/github.sh`・`tempdir.sh`、`scripts/tests/run.sh`・`helpers.sh`・`test-check-pr-body.sh`・`test-find-completion-pr.sh`・`test-judge-completion.sh`・`fake-gh/gh`
 - Keep: `files/all/.claude/skills/plan-completion/scripts/lib/markdown.jq`（土台の版）
 - Create: `files/all/.claude/hooks/plan-completion-trigger.sh`、`files/all/.claude/hooks/tests/run.sh`・`test-plan-completion-trigger.sh`・`test-rule-tester-guard.sh`
@@ -529,6 +533,7 @@ MD038 の注記を入れる（Edit で行う）。12 行目（`- 計画の段の
 <!-- markdownlint-disable-next-line MD038 -->
 ```
 
+<!-- markdownlint-disable-next-line MD038 -->
 「## 完了の記録の書き方」の節の箇条書き（`- \`Decision Log\`の各項目…` から `  - \`  - 根拠: …\`` までの 6 行）の直前に空行を挟んで `<!-- markdownlint-disable MD038 -->`、直後の空行の後に `<!-- markdownlint-enable MD038 -->` と空行を置く。直した後の該当の部分は次のとおり:
 
 ```markdown
@@ -615,6 +620,7 @@ Expected: `exit=0`、続けて 3 行とも `0 test file(s) failed`
   ],
 ```
 
+<!-- markdownlint-disable-next-line MD038 -->
 `files/all/.claude/rules/shared/shared-files.md` の `paths` で、`  - ".claude/skills/plan-completion/scripts/lib/markdown.jq"` を `  - ".claude/skills/plan-completion/**"` にし、`  - ".lefthook/pre-commit/tests/**"` の次に次の 2 行を足す:
 
 ```yaml
@@ -726,6 +732,7 @@ C4 を Step 1〜2 で足した 17 ファイルで行う（`markdown.jq` は変�
 ### Task 4: 1-A — git-spice-workflow（`feat/shared-git-spice-workflow`）
 
 **Files:**
+
 - Create: `files/all/.claude/skills/git-spice-workflow/SKILL.md`
 - Modify: `files/all/.claude/shared-files.json`、`files/all/.claude/rules/shared/shared-files.md`
 
@@ -774,6 +781,7 @@ Expected: `grep=1`
 
 - [ ] **Step 3: manifest と `paths` に足す**
 
+<!-- markdownlint-disable-next-line MD038 -->
 `copy` の最後の `    ".claude/hooks/tests"` を `    ".claude/hooks/tests",` にし、次の行に `    ".claude/skills/git-spice-workflow"` を足す。`shared-files.md` の `paths` の `  - ".claude/hooks/tests/**"` の次に `  - ".claude/skills/git-spice-workflow/**"` を足す。`delete` に `.claude/skills/git-spice-workflow` の項目が残っていれば同じコミットで消す（`535a99d` では d569c63 で消えている。残っていたら tech-debt の記録 `docs/tech-debt/active/manifest-delete-repos-after-first-sync.md` の件数も `tech-debt-tracker` の手順で直す）。
 
 - [ ] **Step 4: コミットして確かめる**
@@ -805,6 +813,7 @@ C4 を SKILL.md 1 つで行う。C6（`04-feat-shared-git-spice-workflow.md`、�
 ### Task 5: 1-C — review-walkthrough（`feat/shared-review-walkthrough`）
 
 **Files:**
+
 - Create: `files/all/.claude/skills/review-walkthrough/SKILL.md`
 - Modify: `files/all/.claude/shared-files.json`、`files/all/.claude/rules/shared/shared-files.md`
 
@@ -821,6 +830,7 @@ cp -p "$BK/repo/.claude/skills/review-walkthrough/SKILL.md" files/all/.claude/sk
 
 - [ ] **Step 2: manifest と `paths` に足す**
 
+<!-- markdownlint-disable-next-line MD038 -->
 `copy` の最後の `    ".claude/skills/git-spice-workflow"` を `    ".claude/skills/git-spice-workflow",` にし、次の行に `    ".claude/skills/review-walkthrough"` を足す。`paths` の `  - ".claude/skills/git-spice-workflow/**"` の次に `  - ".claude/skills/review-walkthrough/**"` を足す。
 
 - [ ] **Step 3: コミットして確かめる**
@@ -850,6 +860,7 @@ C4 を SKILL.md 1 つで行う（`#764` は PR の番号の例で、プロジェ
 ### Task 6: 1-D — code-comments（`feat/shared-code-comments-rule`）
 
 **Files:**
+
 - Create: `files/all/.claude/rules/shared/code-comments.md`
 - Modify: `files/all/.claude/shared-files.json`、`files/all/.claude/rules/shared/shared-files.md`
 
@@ -873,12 +884,14 @@ Expected（frontmatter が無く、本文は backend の版のまま）:
 
 - [ ] **Step 2: manifest と `paths` に足す**
 
+<!-- markdownlint-disable-next-line MD038 -->
 `copy` の最後の `    ".claude/skills/review-walkthrough"` を `    ".claude/skills/review-walkthrough",` にし、次の行に `    ".claude/rules/shared/code-comments.md"` を足す。`delete` の最後の項目（`.claude/rules/scripts-authoring.md`）の後ろに `,` を付け、次の行に足す:
 
 ```json
     {"path": ".claude/rules/code-comments.md", "replaced_by": ".claude/rules/shared/code-comments.md"}
 ```
 
+<!-- markdownlint-disable-next-line MD038 -->
 `paths` の `  - ".claude/skills/review-walkthrough/**"` の次に `  - ".claude/rules/shared/code-comments.md"` を足す。
 
 - [ ] **Step 3: コミットして確かめる**
@@ -913,6 +926,7 @@ C4 を code-comments.md 1 つで行う。C6（`06-feat-shared-code-comments-rule
 ### Task 7: 1-E — lefthook-ci-placement（`feat/shared-lefthook-ci-placement-rule`）
 
 **Files:**
+
 - Create: `files/all/.claude/rules/shared/lefthook-ci-placement.md`
 - Modify: `files/all/.claude/shared-files.json`、`files/all/.claude/rules/shared/shared-files.md`
 
@@ -928,12 +942,14 @@ cp -p "$BK/repo/.claude/rules/lefthook-ci-placement.md" files/all/.claude/rules/
 
 - [ ] **Step 2: manifest と `paths` に足す**
 
+<!-- markdownlint-disable-next-line MD038 -->
 `copy` の最後の `    ".claude/rules/shared/code-comments.md"` を `    ".claude/rules/shared/code-comments.md",` にし、次の行に `    ".claude/rules/shared/lefthook-ci-placement.md"` を足す。`delete` の最後の項目（code-comments）の後ろに `,` を付け、次の行に足す:
 
 ```json
     {"path": ".claude/rules/lefthook-ci-placement.md", "replaced_by": ".claude/rules/shared/lefthook-ci-placement.md"}
 ```
 
+<!-- markdownlint-disable-next-line MD038 -->
 `paths` の `  - ".claude/rules/shared/code-comments.md"` の次に `  - ".claude/rules/shared/lefthook-ci-placement.md"` を足す。
 
 - [ ] **Step 3: コミットして確かめる**
@@ -963,6 +979,7 @@ C4 を lefthook-ci-placement.md 1 つで行う。C6（`07-feat-shared-lefthook-c
 ### Task 8: 1-I — バグ報告のテンプレート（`feat/shared-bug-issue-template`）
 
 **Files:**
+
 - Create: `files/all/.github/ISSUE_TEMPLATE/bug.yml`
 - Modify: `files/all/.claude/shared-files.json`、`files/all/.claude/rules/shared/shared-files.md`
 
@@ -979,6 +996,7 @@ Expected: `yaml ok`。中身は backend の版のまま（道具に依らない�
 
 - [ ] **Step 2: manifest と `paths` に足す**
 
+<!-- markdownlint-disable-next-line MD038 -->
 `copy` の最後の `    ".claude/rules/shared/lefthook-ci-placement.md"` を `    ".claude/rules/shared/lefthook-ci-placement.md",` にし、次の行に `    ".github/ISSUE_TEMPLATE/bug.yml"` を足す。`paths` の `  - ".claude/rules/shared/lefthook-ci-placement.md"` の次に `  - ".github/ISSUE_TEMPLATE/bug.yml"` を足す。
 
 - [ ] **Step 3: コミットと確かめ**
@@ -999,6 +1017,7 @@ C4 を `bug.yml` 1 つで行う。C6（`08-feat-shared-bug-issue-template.md`、
 ### Task 9: 1-H — PR の確かめのワークフロー（`feat/shared-pr-check-workflows`）
 
 **Files:**
+
 - Create: `files/all/.github/workflows/semantic-pull-request.yml`、`files/all/.github/workflows/related-documents.yml`
 - Modify: `files/all/.claude/shared-files.json`、`files/all/.claude/rules/shared/shared-files.md`
 
@@ -1055,6 +1074,7 @@ Expected: 2 行とも `@<40 文字> # vX.Y.Z` の形、続けて 2 行とも `ya
 
 - [ ] **Step 3: manifest と `paths` に足す**
 
+<!-- markdownlint-disable-next-line MD038 -->
 `copy` の最後の `    ".github/ISSUE_TEMPLATE/bug.yml"` を `    ".github/ISSUE_TEMPLATE/bug.yml",` にし、次の 2 行を足す:
 
 ```json
@@ -1062,6 +1082,7 @@ Expected: 2 行とも `@<40 文字> # vX.Y.Z` の形、続けて 2 行とも `ya
     ".github/workflows/related-documents.yml"
 ```
 
+<!-- markdownlint-disable-next-line MD038 -->
 `paths` の `  - ".github/ISSUE_TEMPLATE/bug.yml"` の次に次の 2 行を足す:
 
 ```yaml
@@ -1100,6 +1121,7 @@ C4 を 2 つのワークフローで行う（`related-documents.yml` が走ら�
 ### Task 10: 3-3 — Skill どうしの依存の基準（`docs/skill-dependency-rules`）
 
 **Files:**
+
 - Modify: `files/all/.claude/rules/shared/claude-md-maintenance.md`（「## SKILL.md/rules執筆時の原則」）
 
 - [ ] **Step 1: ブランチを作る**
@@ -1155,6 +1177,7 @@ C6（`10-docs-skill-dependency-rules.md`、タイトル `docs: add the rules for
 ### Task 11: 3-1 — doc-gardening の差分の範囲（`docs/doc-gardening-diff-scope`）
 
 **Files:**
+
 - Modify: `files/all/.claude/skills/doc-gardening/SKILL.md`
 
 - [ ] **Step 1: ブランチを作る**
@@ -1217,6 +1240,7 @@ C6（`11-docs-doc-gardening-diff-scope.md`、タイトル `docs: let doc-gardeni
 ### Task 12: 3-2 — PR の前の doc-gardening（`docs/doc-gardening-before-pr`）
 
 **Files:**
+
 - Modify: `files/all/.claude/skills/git-spice-workflow/SKILL.md`（「## プルリクエスト作成ルール」）
 
 - [ ] **Step 1: ブランチを作る**
@@ -1276,6 +1300,7 @@ C6（`12-docs-doc-gardening-before-pr.md`、タイトル `docs: run doc-gardenin
 ### Task 13: 3-4 — Plan 行の書式を git-spice-workflow へ移す（`docs/plan-line-format-in-git-spice-workflow`）
 
 **Files:**
+
 - Modify: `files/all/.claude/skills/git-spice-workflow/SKILL.md`
 - Modify: `files/all/.claude/skills/plan-completion/SKILL.md`
 - Modify: `files/all/.claude/rules/shared/plans-maintenance.md:39`
@@ -1403,6 +1428,7 @@ C6（`13-docs-plan-line-format-in-git-spice-workflow.md`、タイトル `docs: l
 ### Task 14: 3-エ — review-walkthrough の流れの決まり（`docs/review-walkthrough-one-step-at-a-time`）
 
 **Files:**
+
 - Modify: `files/all/.claude/skills/review-walkthrough/SKILL.md`（「## 対話レビュー」と「### Step 6 進め方」）
 
 - [ ] **Step 1: ブランチを作る**
