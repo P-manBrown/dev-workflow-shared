@@ -26,7 +26,7 @@ jobs:
       - name: Read the target repositories
         id: list
         run: |
-          repos=$(grep -v '^[[:space:]]*$' sync/targets.txt | jq -R . | jq -sc .)
+          repos=$({ grep -v '^[[:space:]]*$' sync/targets.txt; echo "${GITHUB_REPOSITORY#*/}"; } | jq -R . | jq -sc .)
           echo "repos=$repos" >>"$GITHUB_OUTPUT"
 
   sync:

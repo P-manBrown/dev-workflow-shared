@@ -30,9 +30,10 @@ paths:
 
 ## 配る先を増やす・減らすとき
 
-- 配る先の一覧は`sync/targets.txt`だけ。1行に1リポジトリ名を書き、増やすときは1行足し、減らすときは1行消す
+- 配る先は、`sync/targets.txt`に書いたリポジトリと、このリポジトリ自身。`sync/targets.txt`には1行に1リポジトリ名を書き、増やすときは1行足し、減らすときは1行消す
+- このリポジトリ自身は、同期のワークフローが常に配る先に入れる。`sync/targets.txt`には書かない
 - 同期のGitHub Appを、増やすリポジトリに入れ、減らすリポジトリから外す
-- 配る先のリポジトリ名を`sync/targets.txt`以外に書かない（`.claude/specs/`・`.claude/plans/`を除く）。書いたファイルは`bash sync/tests/run.sh`が落とす
+- `sync/targets.txt`に書いたリポジトリ名を、`sync/targets.txt`以外に書かない（`.claude/specs/`・`.claude/plans/`を除く）。書いたファイルは`bash sync/tests/run.sh`が落とす
 - 文章には「3リポジトリ」のような数や名前を書かず、「配る先」と書く
 
 ## `files/all/`のルール・Skill・agentを変えるときのテスト
