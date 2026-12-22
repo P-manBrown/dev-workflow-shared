@@ -13,3 +13,7 @@ echo 'Setting up GitHub CLI...'
 if ! gh auth status > /dev/null 2>&1; then
 	echo 'GitHub CLI is not logged in. Log in with "gh auth login --with-token < <token file>".'
 fi
+
+echo 'Setting up Lefthook...'
+npm ci
+npx lefthook install

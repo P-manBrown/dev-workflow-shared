@@ -1,0 +1,18 @@
+min_version: 2.0.0
+pre-commit:
+  parallel: true
+  jobs:
+    - run: bash .lefthook/pre-commit/check-plan-completion.sh
+      glob:
+        - "docs/design/**"
+      fail_text: 'Read the report above.'
+    - run: bash .lefthook/pre-commit/check-links.sh
+      fail_text: 'Read the report above.'
+pre-push:
+  jobs:
+    - run: bash .lefthook/pre-commit/check-docs.sh
+      glob:
+        - "ARCHITECTURE.md"
+        - "docs/*.md"
+        - "docs/**/*.md"
+      fail_text: 'Read the report above.'
