@@ -1,0 +1,11 @@
+{
+  "id": "gh-git-credential",
+  "version": "1.0.0",
+  "name": "GitHub CLI git credential",
+  "description": "Makes ~/.config/gh owned by the remote user and lets git use the gh login for GitHub.",
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/git",
+    "ghcr.io/devcontainers/features/github-cli"
+  ]
+}
