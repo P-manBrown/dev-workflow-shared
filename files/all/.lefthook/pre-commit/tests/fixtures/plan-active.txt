@@ -14,7 +14,10 @@
 ## Verification
 
 - v1: 試しが通る
-- v2: マージ後に判定: 実セッションで知らせが出る
+
+## Post-merge Checks
+
+- v2: 実セッションで知らせが出る
 
 ## Notes
 

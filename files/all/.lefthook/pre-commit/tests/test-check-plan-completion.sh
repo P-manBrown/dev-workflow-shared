@@ -89,9 +89,9 @@ run_check
 stops "post-merge item with an unknown 結果" "exactly one 結果"
 
 new_repo
-complete_a "$(edit "$completed_text" '- v1: 試しが通る' '- v1: 試しがだいたい通る')"
+complete_a "$(edit "$completed_text" '- v2: 実セッションで知らせが出る' '- v2: 実セッションでだいたい知らせが出る')"
 run_check
-stops "Verification rewritten" "Verification differs"
+stops "Post-merge Checks rewritten" "Post-merge Checks differs"
 
 new_repo
 g rm -q "$ACTIVE_A"
