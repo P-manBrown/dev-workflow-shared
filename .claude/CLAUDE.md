@@ -1,4 +1,4 @@
-@AGENTS.md
+@../AGENTS.md
 
 ## 実装とレビューの分担
 
