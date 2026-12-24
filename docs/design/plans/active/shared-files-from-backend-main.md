@@ -1545,6 +1545,13 @@ C5 を、`TARGET=tascon-backend`、`BEFORE=$(git rev-parse docs/plan-line-format
 - PR は作らない（`open_pr=false`）。push は `git-spice branch submit --no-publish` で行う。このリポジトリの git-spice-workflow の「PRの無いブランチにPRを作らない」とも合う
 - 3-3 の目的の句と claude-md-maintenance の「理由・経緯は書かない」の食い違い（設計の仮定 A7、OQ-4）は依頼に従い、Task 10 の PR の Notes でレビューに回す
 
+- 土台をスタック 2 の先端 `docs/spec-directories`（#25）にした（build dws-skpue、流し直し dws-9zd7y）。dws-ldju6 の直しが合わせる相手（`## Post-merge Checks` を読む hook と `markdown.jq`）がスタック 2 にあり、City のルール 1（土台がマージされていない間は 1 本の鎖）による。そのため、Summary・Current System の「土台 `docs/shared-checks-distribution`」と、Verification の「スタックの形」の項目は、土台を `docs/spec-directories` と読み替える。スタック 2 は `main`（`0ee4617`）の上に積み直した版を土台にし、origin の `docs/spec-directories` がそれと同じ時だけ push して PR を開く（mayor の決まり）
+- PR を作る（`open_pr=true`）。PR は関心事ごとの 14 本にした。City のルール 1 の「1 つの計画を 1 つの PR」と字面では違うが、依頼が列を PR にしてブランチごとの本文を直すことを求め、人が #31 で関心事ごとの 2 本に分けると決めたことによる。人は publish の段が 14 本を draft で開くと決めた。Related Documents の道は今の置き場（`docs/design/plans/active/shared-files-from-backend-main.md`、`docs/design/specs/shared-files-from-backend-main/`）にした。C6 の下書きの置き場は build dws-9zd7y の artifact root の `pr-bodies/` にした
+- dws-ldju6 の直しを、物を足す段に新しいコミットとして入れた: Task 2 の段（fixtures と試しを Post-merge Checks の形に）、Task 3 の段（plan-completion の `SKILL.md` の完了の処理・記録の書き方・検査が止めたときを Post-merge Checks の判定と記録に）、Task 4 の段（git-spice-workflow から最後の段の PR の前の判定の項と Testing の判定の結果の文を消す）。dws-ldju6 の中身は、スタック 2 の仕様（`docs/design/specs/plans-rules-repo-owned-only.md` の 227 行）が dws-4a44 に向けて書いた引き継ぎの全部（原文の 4 と原文の 5）と読み（設計の仮定 A1）、人がその読みのとおりと決めた。`markdown.jq`・`check-plan-completion.sh` はスタック 2 の版のまま
+- 比較テストは、C5 の `claude -p` でなく、claude-md-maintenance の手順どおり、実装のセッションから Agent ツールで `rule-tester` を `isolation` なしで起動する形にし、Task 3〜7・10〜14 の 10 個すべてを取り直すことにした（`claude -p` はこのコンテナでログインしておらず、人が #33 で使わないと決めた。旧 City の記録は残っていない）。結果: 全 10 個（Task 3〜7・10〜14。1a・1b・1c・1d・1e・3-1・3-2・3-3・3-4・3-e）: 走らせられなかった（`CLAUDE_PROJECT_DIR` が空で、`rule-tester` を持つ dws の item worktree がセッションの始まりの場所でなかった）
+- 比較テストを走らせられない時は、人の指示（止めずに知らせる）により、C5 の「PR に入れない／blocked にして止まる」を、変更を PR に残して PR を draft にし、Notes に理由を書き、mayor に知らせる扱いで置き換えた。走らせられなかった Task は上の 10 個すべてで、理由は上と同じ。mayor には 2026-12-24T00:42:48Z に 1 通知らせた
+- この stack のマージの後、dev-workflow-shared 自身への同期が、手元の `.claude/skills/git-spice-workflow/SKILL.md` を共通の版で置き換える。手元の版にしか無い中身は、仕様の「各リポジトリへの引き継ぎ」の「dev-workflow-shared 自身の git-spice-workflow」に書いた
+
 ## Risks And Assumptions
 
 - 比較テストの形（TS-7）が行えるか（OQ-3）は、Task 3 の比較テストで初めて分かる。行えなければ Task 3 で止まり、mayor が決める
