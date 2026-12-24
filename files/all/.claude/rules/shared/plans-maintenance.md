@@ -7,7 +7,7 @@ paths:
 
 ## 構成
 
-- planファイルの先頭（見出しの直後）に`Spec:`行を置き、そのplanが基づく設計のパスをリポジトリの根から書く
+- planファイルの先頭（見出しの直後）に`Spec:`行を置き、そのplanが基づく設計のディレクトリのパスをリポジトリの根から書く
 - 設計が無いplanは`Spec: N/A`と書き、同じ行に続けて設計が無い理由を書く
 - `Decision Log`の節を持つ
 - mainへのマージ後でないと確かめられない項目があるplanは、`Post-merge Checks`の節を持つ。そういう項目が無いplanには、この節を作らない
@@ -15,7 +15,8 @@ paths:
 ## 保存ルール
 
 - planは`docs/design/plans/active/<slug>.md`に置く
-- ファイル名は内容が分かる英語kebab-case（`<slug>.md`）にする
+- 設計（spec）は`docs/design/specs/<slug>/`のディレクトリに置く
+- ファイル名・ディレクトリ名は、内容が分かる英語kebab-caseにする
 - 内容は日本語で記述する
 
 ## 各セクションの用途
