@@ -245,6 +245,6 @@ tascon-backend の main には、どのリポジトリでも使える Skill・�
 
 ### plan-completion の見出しと注記
 
-- 外した所: backend の版の `.claude/skills/plan-completion/SKILL.md` の `Validation and Acceptance`（3 か所）。共通の版は `Verification` と書く。共通の版の `scripts/lib/markdown.jq` は、土台の版（先に確かめを作った配る先と共用する版）を残した
-- 各リポジトリが独自に持つ物: 計画の見出しが `Validation and Acceptance` の配る先は、計画の見出しを `Verification` に揃えるか、独自に判定の見出しを持つかを決める。共通の版の判定は `Verification` を読む
+- 外した所: backend の版の `.claude/skills/plan-completion/SKILL.md` の `Validation and Acceptance`（3 か所）。共通の版は、計画の `## Post-merge Checks` の項目を判定すると書く（`Verification` や `Validation and Acceptance` の見出しは読まない）。共通の版の `scripts/lib/markdown.jq` は、土台の版（先に確かめを作った配る先と共用する版）を残した
+- 各リポジトリが独自に持つ物: 計画で「マージ後に判定」の印を付けた項目を `Validation and Acceptance` や `Verification` の下に置いている配る先は、その項目を `## Post-merge Checks` に移してから、または同期の PR と一緒に、同期する。移さないと、マージ後の項目が判定されないまま残る。移し方は stack 2 の引き継ぎ（`docs/design/plans/active/plans-rules-repo-owned-only.md` の R-1 と原文の 7）を見る
 - 共通の版の指し方: 指す物は無い。SKILL.md の markdownlint の MD038 の注記（`<!-- markdownlint-disable MD038 -->`）と、スクリプトの ShellCheck の注記を足した。配る先の lint の設定には依らない
