@@ -28,6 +28,7 @@ paths:
   - ".lefthook/pre-commit/tests/**"
   - ".claude/hooks/plan-completion-trigger.sh"
   - ".claude/hooks/tests/**"
+  - ".claude/skills/git-spice-workflow/**"
 ---
 
 # 同期で配る共通ファイル
