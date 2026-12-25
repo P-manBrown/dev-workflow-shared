@@ -45,10 +45,11 @@ git-spice使用。スタック型ブランチ管理。
 
 ## プルリクエスト作成ルール
 
+- PRを作る前と、PRに新しいコミットを足してpushする前に、`doc-gardening` skillを差分の範囲で行う。restackだけのpush（コミットの中身が変わらないもの）では行わない
 - `.github/pull_request_template.md`テンプレート使用
 - 言語は後述の「コミット・PRの文章の言語」に従う
 - 親ブランチからの差分・当該ブランチのコミットメッセージ参考
-- Testingセクションは、コミットメッセージとclaude-memの記録を確かめ、当該ブランチで実施したテストを書く
+- Testingセクションは、コミットメッセージとclaude-memの記録を確かめ、当該ブランチで実施したテストを書く。doc-gardeningで文書が陳腐化していないことを確かめたことと、陳腐化していれば直した所も書く
 - 該当Issue無→`Related Issues: N/A`
 - 特記事項無→`Notes: No additional information or considerations at this time.`
 - タイトルもコミットメッセージ規約準拠
