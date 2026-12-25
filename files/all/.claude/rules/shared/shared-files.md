@@ -25,6 +25,7 @@ paths:
   - ".github/pull_request_template.md"
   - ".github/ISSUE_TEMPLATE/task.md"
   - ".github/COMMIT_CONVENTION/**"
+  - ".lefthook/pre-commit/tests/**"
 ---
 
 # 同期で配る共通ファイル
