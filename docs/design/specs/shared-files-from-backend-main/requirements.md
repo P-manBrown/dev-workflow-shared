@@ -240,8 +240,7 @@ tascon-backend の main には、どのリポジトリでも使える Skill・�
 
 ### Related Documents の確かめと同期の PR
 
-- `.github/workflows/related-documents.yml` は、配る先のすべての PR で `check-pr-body.sh` を走らせる（dependabot の PR だけを除く）。同期の GitHub App が作る同期の PR の本文には `### Related Documents` が無いので、この確かめが落ちる。tascon-backend には今もこのワークフローがあるので、最初の同期の PR から同じことが起きる
-- 直し方（同期の PR の本文に `- Plan: N/A`・`- Spec: N/A` を足す、ワークフローで同期の App の PR を除く等）は、この依頼の範囲の外。人が決める
+- `.github/workflows/related-documents.yml` は、配る先のすべての PR で `check-pr-body.sh` を走らせる（dependabot の PR と、同期の GitHub App（dev-workflow-sync[bot]）が作る同期の PR は除く）。同期の PR は、プロジェクトの計画から生まれる物ではなく、`- Plan: N/A`・`- Spec: N/A` になるので、dependabot の PR と同じく確かめから外す。同期の PR の本文（sync.yml）は変えない
 
 ### plan-completion の見出しと注記
 
