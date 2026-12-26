@@ -2,6 +2,7 @@
 set -eu
 
 echo 'Setting up Git...'
+git-spice --no-prompt repo init --trunk main --remote origin
 # Stop git-spice from adding its stack navigation comment to pull requests.
 # Let the merge commands of git-spice merge a stack by squash.
 # .git/config is shared by every worktree, so setting it once here is enough.
