@@ -14,7 +14,7 @@ status: approved
 trace:
   upstream:
     - path: docs/design/specs/devcontainer-post-create-setup/requirements.md
-      hash: sha256:298664843c680d0aa7042158610b71e8f3b3ae862206a8881db1bf8c2699b54b
+      hash: sha256:7bbb5649d5cb584d684269662b1ccc84015bc39ab6a4e7adb73822db8ef82e12
       ids: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009]
     - path: docs/design/specs/devcontainer-post-create-setup/design-candidate.md
       hash: sha256:7588a98c5be3477fc2b38c9da3e6874f96f62a7533cfb99f687537308e193889
@@ -56,7 +56,7 @@ Spec: docs/design/specs/devcontainer-post-create-setup/requirements.md
 
 ## Summary
 
-dws（dev-workflow-shared）自身の Dev Container の作り方を直す。依頼は dws-nwl の「仕事 2」（workflow root dws-s75）。設計は `.claude/specs/devcontainer-post-create-setup/brainstorming/design.md`（autonomous で承認）、要求は Spec の行の `requirements.md`（REQ-001〜REQ-009、AC1〜AC8）。
+dws（dev-workflow-shared）自身の Dev Container の作り方を直す。依頼は dws-nwl の「仕事 2」（workflow root dws-s75）。設計は `docs/design/specs/devcontainer-post-create-setup/design-candidate.md`（autonomous で承認）、要求は Spec の行の `requirements.md`（REQ-001〜REQ-009、AC1〜AC8）。
 
 - 土台は PR #26 のブランチ `chore/disable-git-spice-navigation-comment`（origin で 33fed33、main の 1 つ上。workflow root の `gc.var.base_branch`）。各 Task のブランチは formula の prepare の手順が git-spice で土台の上に積み、名前もそこで決まる（`gc.git_branch` に記録される）。1 本の PR に束ねるのと、push・PR の作成は formula の publish の段が行う（City の決まり 1）。この計画はブランチ名を決め打ちしない
 - 変える物は `.devcontainer.json` と `.devcontainer/` の下だけ。ほかに PR に入るのは、publish の段が入れる 3 つの文書（`docs/design/specs/devcontainer-post-create-setup/requirements.md`・同じ所の `design-candidate.md`・この計画）だけ（REQ-005）

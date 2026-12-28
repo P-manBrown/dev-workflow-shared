@@ -45,7 +45,7 @@ trace:
 # Requirements: dws 自身の Dev Container の作り方を直す（仕事 2）
 
 - Workflow root: dws-s75（superpowers-build）／依頼: dws-nwl（human→mayor のメール mc-wisp-jpc7 の「仕事 2」）
-- 元の設計: `.claude/specs/devcontainer-post-create-setup/brainstorming/design.md`（iteration 2、autonomous で承認。判定は同じ所の `design-approval.md`）
+- 元の設計: `docs/design/specs/devcontainer-post-create-setup/design-candidate.md`（iteration 2、autonomous で承認。判定は同じ所の `design-approval.md`）
 - 書いた lane: dws-zpf（`requirements.write-requirements-spec`、written-spec loop の iteration 1、attempt 1）
 - 写し: `docs/superpowers/specs/` には写さない。dws の設計の文書の置き場は `docs/design/specs/` で、`docs/superpowers/` は無い。また実装は `main` ではなく土台のブランチの上の別のブランチで行うので、この lane が `main` の作業木に文書を足すのは安全でない。正本はこのファイル（`gc.build.requirements_path`）だけ
 
