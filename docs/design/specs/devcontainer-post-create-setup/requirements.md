@@ -13,10 +13,10 @@ producer:
 status: approved
 trace:
   upstream:
-    - path: .claude/specs/devcontainer-post-create-setup/brainstorming/design.md
+    - path: docs/design/specs/devcontainer-post-create-setup/design-candidate.md
       hash: sha256:7588a98c5be3477fc2b38c9da3e6874f96f62a7533cfb99f687537308e193889
       ids: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009]
-    - path: .claude/specs/devcontainer-post-create-setup/brainstorming/design-approval.md
+    - path: docs/design/specs/devcontainer-post-create-setup/brainstorming/design-approval.md
       hash: sha256:1a100491d2fc181099c68f3bb8862d86f1937753cf121d9f6c5f152804d8e138
     - path: beads/dws-nwl
       hash: bead:dws-nwl

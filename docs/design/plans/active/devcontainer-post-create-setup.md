@@ -14,9 +14,9 @@ status: approved
 trace:
   upstream:
     - path: docs/design/specs/devcontainer-post-create-setup/requirements.md
-      hash: sha256:0bb084c579b551f02cdaf261a4ad9d89cb0b8039f23e83264a64057217a25328
+      hash: sha256:298664843c680d0aa7042158610b71e8f3b3ae862206a8881db1bf8c2699b54b
       ids: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009]
-    - path: .claude/specs/devcontainer-post-create-setup/brainstorming/design.md
+    - path: docs/design/specs/devcontainer-post-create-setup/design-candidate.md
       hash: sha256:7588a98c5be3477fc2b38c9da3e6874f96f62a7533cfb99f687537308e193889
   coverage:
     - id: REQ-001
