@@ -31,6 +31,7 @@ paths:
   - ".claude/skills/git-spice-workflow/**"
   - ".claude/skills/review-walkthrough/**"
   - ".claude/rules/shared/code-comments.md"
+  - ".claude/rules/shared/lefthook-ci-placement.md"
 ---
 
 # 同期で配る共通ファイル
