@@ -57,6 +57,6 @@
 
 - 同期のGitHub AppにWorkflowsの書き込みの権限が要る。この決定の時点では確かめていない。初めて`.github/workflows/`を配る前に確かめる
 - `plan-completion`は`SKILL.md`・`scripts/`の台本・`scripts/lib/`・`scripts/tests/`の全部を配る。配る中身は、その配る先のmainの版からプロジェクトに依存する部分だけを除いたもの
-- `lib/markdown.jq`は、先に確かめを作った配る先の`judge-completion.sh`と共用する。直すときは、その配る先の`judge-completion.sh`の試しも通ることを確かめる
+- `lib/markdown.jq`は、同じSkillの台本（`judge-completion.sh`・`find-completion-pr.sh`・`check-pr-body.sh`）と、配るpre-commitの台本（`.lefthook/pre-commit/`）が共用する。直すときは、`files/all/`の下の`tests/run.sh`がすべて通ることを確かめる
 - 揃える作業（その配る先のmainに入った後）は、`.claude/rules/shared-files-source.md`の「共通ファイルを足す・道を変える・やめるとき」の手順そのものになる: その配る先の版のファイルを`files/all/`に置き、manifestと`shared-files.md`を直し、`bash sync/tests/run.sh`とCIを通す
 - このリポジトリの必須のチェックは`checks`だけ。確かめのジョブを足すときは`checks`の`needs`に入れれば足り、必須のチェックを登録し直さなくてよい。登録し忘れても関門から漏れない
