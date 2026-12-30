@@ -13,10 +13,10 @@ producer:
 status: approved
 trace:
   upstream:
-    - path: /Users/p-man_brown/.local/share/my-city/rigs/dev-workflow-shared/docs/design/specs/claude-md-agents-import-path/brainstorming/design.md
+    - path: docs/design/specs/claude-md-agents-import-path/design-candidate.md
       hash: sha256:eaaa26c2f0e9e29323f269529543e0080ff37e7b67b09755a92dc1895b669594
       ids: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013]
-    - path: /Users/p-man_brown/.local/share/my-city/rigs/dev-workflow-shared/docs/design/specs/claude-md-agents-import-path/brainstorming/design-approval.md
+    - path: docs/design/specs/claude-md-agents-import-path/brainstorming/design-approval.md # コミットしない
       hash: sha256:39a9e03e4081c2b08d16b13c93f69b96de08f209670bd0976645c90707711bc3
     - path: beads/dws-yp4kj
       hash: bead:dws-yp4kj
@@ -52,7 +52,7 @@ trace:
 
 - Workflow root: dws-3mndb（superpowers-build）／依頼: dws-yp4kj（input convoy dws-2obw9）
 - 書いた bead: dws-bd0bd（step `requirements.write-requirements-spec`、written-spec loop の iteration 1、attempt 1）
-- 元の設計: `brainstorming/design.md`（dws-kqe3x が書き、dws-icq5i が autonomous で承認。`brainstorming/design-approval.md`）
+- 元の設計: `brainstorming/design.md`（dws-kqe3x が書き、dws-icq5i が autonomous で承認。`brainstorming/design-approval.md`）。コミットした写しは `design-candidate.md` で、`brainstorming/` の下はコミットしない
 - 前の flow（根 dws-zbndy）の要件はこのファイルを上書きして置き換えた。前の REQ-011（比較テストの場面を作れなければ変更を残さない）は、人の決定（2026-12-23 16:14 JST、dws-yp4kj の notes）で置き換わった。前の flow の spec review で受け入れた直しのうち、今も当てはまる次の 3 つは残した: `lefthook.yml` が無いので確かめの台本を stage の後に手で走らせること（REQ-011）、判定はプロンプトへの最初の答えで行い Stop hook（`.claude/hooks/record-check.sh`）を効かなくすること（REQ-010 の手順に入れた）、`docs` コミットに入れる文書を 3 つに絞ること（REQ-008）
 - 設計書の置き場: この artifact root（`docs/design/specs/claude-md-agents-import-path/`）だけに置く。このリポジトリの仕様の置き場は `docs/design/specs/` なので、`docs/superpowers/specs/` への写しは作らない
 - 設計の未解決の問い Q1・Q2 は、設計の既定の扱いのとおりに決めた（REQ-010）

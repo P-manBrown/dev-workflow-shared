@@ -14,9 +14,9 @@ status: approved
 trace:
   upstream:
     - path: docs/design/specs/claude-md-agents-import-path/requirements.md
-      hash: sha256:b1cd3f35e43dced670b4b86d4cd6e45a9da2917e6a260ba96fe9c51f8b91befb
+      hash: sha256:0ab31d0a6e48bf8fc19b68ec9a76d8122d0fb73264d73e0e508a829655ee45a1
       ids: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013]
-    - path: docs/design/specs/claude-md-agents-import-path/brainstorming/design.md
+    - path: docs/design/specs/claude-md-agents-import-path/design-candidate.md
       hash: sha256:eaaa26c2f0e9e29323f269529543e0080ff37e7b67b09755a92dc1895b669594
     - path: beads/dws-yp4kj
       hash: bead:dws-yp4kj
@@ -65,7 +65,7 @@ Spec: docs/design/specs/claude-md-agents-import-path/requirements.md
 
 ## Summary
 
-dws（dev-workflow-shared）の `.claude/CLAUDE.md` の 1 行目 `@AGENTS.md` は、import を書いたファイルからの相対で `.claude/AGENTS.md` と解決される。そのファイルは無いので、根の `AGENTS.md` がセッションに読み込まれていない。依頼は dws-yp4kj、workflow root は dws-3mndb。設計は `docs/design/specs/claude-md-agents-import-path/brainstorming/design.md`（autonomous で承認）、要件は Spec の行の `requirements.md`（REQ-001〜REQ-013）。
+dws（dev-workflow-shared）の `.claude/CLAUDE.md` の 1 行目 `@AGENTS.md` は、import を書いたファイルからの相対で `.claude/AGENTS.md` と解決される。そのファイルは無いので、根の `AGENTS.md` がセッションに読み込まれていない。依頼は dws-yp4kj、workflow root は dws-3mndb。設計は `docs/design/specs/claude-md-agents-import-path/design-candidate.md`（autonomous で承認）、要件は Spec の行の `requirements.md`（REQ-001〜REQ-013）。
 
 - 前の flow（root dws-zbndy）は、`claude -p` が未ログインで比較テストができず、変更を残さず PR 無しで終わった。人の決定（2026-12-23 16:14 JST）で、比較テストはレビューの時の確認に回し、flow の中では `check-import.sh` だけを行うことになった。この計画は前の flow の計画を置き換える（前の計画はコミットされていない）
 - 実装の Task は 1 つ（Task 1: `check-import.sh` で変更前と変更後を確かめ、変更を残すと決まったら 1 行を直して `fix` のコミットを作る）。確かめとコミットを同じ lane で続けて行う方が、REQ-002 の順（確かめの後にだけ変更を残す）を 1 か所で守れるため
@@ -73,7 +73,9 @@ dws（dev-workflow-shared）の `.claude/CLAUDE.md` の 1 行目 `@AGENTS.md` �
 - 確かめの結果は workflow root の `gc.build.import_check_result`（`keep`・`premise_broken`・`fix_ineffective`・`nothing_to_fix`）と、変更前の SHA・2 つの rc に残す。publish の段は `keep` のときだけ PR を作る
 - 計画を書くとき（2026-12-23）に、`claude` 2.1.357 で `check-import.sh` が変更前 rc=1、変更後 rc=0 になることを確かめた（Decision Log）
 
-再開する人へ: 「Proposed Implementation」の Task 1 の、checkbox の付いていない最初の Step から再開する。`/tmp/dws-claude-md-import-test/` の台本や worktree が無くなっていたら、Step 2・Step 3 からやり直す。決めたことは「Decision Log」にある。
+今の状態（2026-12-30）: Task 1 と publish の段は終わり、PR #36 がある（Step 8 は `RESULT=keep` なので行わない）。残りは、レビューの時の `claude -p` の比較（PR の Testing の手順）、AC-1〜AC-8 の判定を PR の Testing に書くこと、マージ後-1 の確かめ。
+
+再開する人へ: 上の残りから再開する。Task 1 はやり直さない。決めたことは「Decision Log」にある。
 
 ## Current System
 
@@ -148,7 +150,7 @@ Task 1 は、rig の外の決まった所 `/tmp/dws-claude-md-import-test/`（�
 
 **Acceptance criteria:** 比較の 2 つの worktree の違いが `.claude/CLAUDE.md` の 1 行目だけ。`check-import.sh` が変更前と変更後で 1 回ずつ走り、終了コードと出力が `comparison-test.md` と root の metadata にある（期待は変更前 rc=1、変更後 rc=0）。モデルを呼ぶ `claude -p` のセッションを起動していない。`RESULT=keep` のときだけ、`.claude/CLAUDE.md` の 1 行だけを含む type `fix` のコミットが 1 つでき、stage した状態で 3 つの pre-commit の台本が rc=0。`keep` でなければ変更もコミットも無く、mayor にメールが送られている。要件の AC-1・AC-3・AC-4（flow の中の分）・AC-5（`fix` のコミット）・AC-7（`git grep` と 3 つの台本）・AC-8 に当たる。
 
-- [ ] **Step 1: 作業する所を確かめる**
+- [x] **Step 1: 作業する所を確かめる**
 
 ブランチは作らない。source anchor の bead の metadata `work_dir`（formula の prepare-worktree の手順が用意した item の worktree）に入り、そこが `origin/main` の先端の detached HEAD で、変更が無いことを確かめる。launcher の checkout（rig の根）では作業しない。以下の Step では `WT` をこの道、`X` を `/tmp/dws-claude-md-import-test` とする。
 
@@ -170,7 +172,7 @@ Expected: `git branch --show-current` が何も出さない（detached）。`git
 - `HEAD` と `origin/main` が違う、または `git status` が何か出すなら、prepare-worktree の食い違い。編集もコミットもせず bead に記録して止まる
 - `sed` が既に `@../AGENTS.md` なら、`main` で誰かが先に直した。`RESULT=nothing_to_fix` として、Step 2〜7 を飛ばして Step 8 に進む
 
-- [ ] **Step 2: `check-import.sh` を置き、出力の置き場を空にする（REQ-003）**
+- [x] **Step 2: `check-import.sh` を置き、出力の置き場を空にする（REQ-003）**
 
 前の flow の台本が残っていて、正本と同じなら使う。無いか違えば、下の正本で置き直す。前の flow の出力は消す（前の flow の記録は、この flow の `comparison-test.md` で上書きされる）。
 
@@ -240,7 +242,7 @@ rm -rf "$cap"
 exit "$fail"
 ```
 
-- [ ] **Step 3: 変更前と変更後の worktree を rig の外に作る（REQ-003）**
+- [x] **Step 3: 変更前と変更後の worktree を rig の外に作る（REQ-003）**
 
 変更前は Step 2 の SHA を detach した worktree。変更後は、同じ SHA を detach した worktree に 1 行の変更を未コミットで置いたもの。
 
@@ -265,7 +267,7 @@ Expected: 2 つの HEAD が `$BASE` と同じ。`before status` は何も出さ�
 - 上のディレクトリに文書があっても `check-import.sh` の判定は変わらない（台本は `<worktree>/AGENTS.md` の道で見る）。その場合も Step 4 に進み、見つかった物を `comparison-test.md` に残す（レビューの時の比較の置き場の条件を Testing に書くため）
 - `git worktree add` が失敗して worktree を作れず、原因を直せないときは、Step 4 を飛ばし、作れなかった側の rc を `2` として `$X/out/before.rc`・`$X/out/after.rc` に書き（`echo 2 > …`）、理由を `$X/out/2-check-import-<before|after>.log` に 1 行で書いて、Step 4 の `RESULT` の決め方から続ける
 
-- [ ] **Step 4: `check-import.sh` を変更前と変更後で走らせ、`RESULT` を決める（REQ-003・REQ-012）**
+- [x] **Step 4: `check-import.sh` を変更前と変更後で走らせ、`RESULT` を決める（REQ-003・REQ-012）**
 
 ```bash
 for w in before after; do
@@ -297,7 +299,7 @@ RESULT=keep
 - rc=2（`FAIL: no request captured`）が出たら、原因を 1 度だけ調べる（`claude` が無い、stub の port が取れない等）。直せればこの Step をやり直す。直せなければそのまま進み、理由を 1 行で `$X/out/2-check-import-reason.txt` に書く（Testing の「走らせたが request を取れなかった」の理由に使う）
 - `RESULT` は上の表（「`check-import.sh` の結果と扱い」）のとおりに決まる。`keep` 以外なら Step 6・7 を飛ばす
 
-- [ ] **Step 5: 結果を記録し、worktree を消す（REQ-005・REQ-003）**
+- [x] **Step 5: 結果を記録し、worktree を消す（REQ-005・REQ-003）**
 
 どの結果でもこの Step を行う（`nothing_to_fix` のときは worktree も `check-import.sh` の出力も無いので、ある物だけを書く）。`comparison-test.md` はコミットしない。
 
@@ -337,7 +339,7 @@ Expected: `$REC` に、結果・日時・変更前の SHA・`claude` の版・wo
 
 `RESULT=keep` なら Step 6 へ。それ以外なら Step 8 へ。
 
-- [ ] **Step 6: item の worktree に 1 行の変更を入れて確かめる（REQ-001・REQ-011。`RESULT=keep` のときだけ）**
+- [x] **Step 6: item の worktree に 1 行の変更を入れて確かめる（REQ-001・REQ-011。`RESULT=keep` のときだけ）**
 
 ```bash
 cd "$WT"
@@ -355,7 +357,7 @@ Expected: `git status` が `.claude/CLAUDE.md` の変更（印 `M`）だけ。`g
 - `check-import rc=1` なら直しが効いていない。`git restore .claude/CLAUDE.md` で取り消し、root の `gc.build.import_check_result` を `fix_ineffective` に直して（`bd update dws-3mndb --set-metadata "gc.build.import_check_result=fix_ineffective"`）、`comparison-test.md` の末尾にこの Step の出力を足し、Step 8 へ進む
 - markdownlint が落ちたら、コミットせず原因を直す（1 行の変更で落ちることは無いはずなので、落ちたら道具の問題として bead に記録して止まる）
 
-- [ ] **Step 7: `fix` のコミットを作る（REQ-008・REQ-011。`RESULT=keep` のときだけ）**
+- [x] **Step 7: `fix` のコミットを作る（REQ-008・REQ-011。`RESULT=keep` のときだけ）**
 
 `.claude/CLAUDE.md` だけを名指しで足し、stage した状態で 3 つの台本を根から直接走らせる（`lefthook.yml` が無いので `git commit` では走らない）。コミットの前に、下の日本語訳を、この Task の bead の notes に書く。
 
@@ -482,7 +484,7 @@ Line 1 of `.claude/CLAUDE.md` imports `@AGENTS.md`. Claude Code resolves an impo
 
     Each session should print its own worktree as `cwd`, `tools=0`, the same `model=` as the other, and `0` hook events.
 4. Judge only by whether the expected behavior is absent before and present after, in each session's first answer. Do not use differences in wording, order or unrelated suggestions.
-    - Comparison 1 expects a numbered plan whose steps each carry `→ 検証: <how to check>` (line 49 of `AGENTS.md`). Count such steps with `grep -cE '^[[:space:]]*[0-9]+[.)][[:space:]].*→[[:space:]]*\**検証\**[[:space:]]*[:：]' "$X/cmp1-<before|after>.answer.md"`: 2 or more is present, 0 is absent, and exactly 1 counts as present before and as absent after.
+    - Comparison 1 expects a numbered plan whose steps each carry `→ 検証: <how to check>` (line 49 of `AGENTS.md`). Count such steps with `awk '/^[[:space:]]*(#+[[:space:]]+)?\**[0-9]+[.)][[:space:]]/ { step = 1 } step && /→[[:space:]]*\**検証\**[[:space:]]*(:|：)/ { n++; step = 0 } END { print n + 0 }' "$X/cmp1-<before|after>.answer.md"` (it also counts steps written as headings and a `→ 検証:` on a line below its step): 2 or more is present, 0 is absent, and exactly 1 counts as present before and as absent after.
     - If comparison 1 shows the difference, the check passes. Otherwise run comparison 2 once, in the same way with `prompt-2.txt` (`cmp2-*` files). It expects the answer to propose a rewritten script with at most a third of the non-blank lines of the given one (line 27 of `AGENTS.md`: rewrite what takes 200 lines when 50 would do). Count the non-blank lines of the first fenced code block of the prompt and of each answer with `awk '/^[[:space:]]*```/ { if (inside) exit; inside = 1; next } inside && NF { n++ } END { print n + 0 }' <file>`.
 5. If neither comparison shows the difference, close this PR without merging (step 6 of claude-md-maintenance: a change that shows no behavior difference is undone).
 6. Remove the worktrees: `git worktree remove --force "$X/before"` and `git worktree remove --force "$X/after"`.
@@ -597,7 +599,7 @@ rc=2 のときの Testing の書き換え（REQ-010 (1)）: rc=2 の側の文を
 
 ### Validation and Acceptance
 
-`git-spice-workflow` skill の「プルリクエスト作成ルール」が判定する項目。publish の段が、PR を作る前に `fix/claude-md-agents-import-path` を checkout した状態で 1 件ずつ判定し、判定したコミット（ブランチの先端の SHA）と結果を PR の Testing に書く。満たさない項目があれば PR を作らない。「PR を作った後に判定」と書いた項目は PR を作った後に、「マージ後に判定」と書いた項目は `main` へのマージ後に見る。
+`git-spice-workflow` skill の「プルリクエスト作成ルール」が判定する項目。publish の段が、PR を作る前に `fix/claude-md-agents-import-path` を checkout した状態で 1 件ずつ判定し、判定したコミット（ブランチの先端の SHA）と結果を PR の Testing に書く。満たさない項目があれば PR を作らない。「PR を作った後に判定」と書いた項目は PR を作った後に、「マージ後に判定」と書いた項目は `main` へのマージ後に見る。コミットの数と順（AC-2・AC-5 と下の Expected）は、`docs` と `fix` の 2 つを見る。レビューの修正で後から積んだ `docs` のコミットは数に含めない。
 
 ブランチの全体の確かめ（ブランチの先端で。`check-import.sh` は Task 1 の Step 2 の物。無ければ同じ中身で置き直す）:
 
@@ -668,3 +670,6 @@ Expected: `import_check_result=keep`。`import_check_base_sha` から `origin/ma
 - 2026-12-23（計画）: マージ後の確かめ（`main` の先端で `check-import.sh` が rc=0）を Verification に「マージ後に判定」として足した。設計の到達点が「マージ後、根で始めたセッションに根の `AGENTS.md` が読み込まれる」で、plans-maintenance がマージ後にしか確かめられない項目を明記するよう求めているため
 - 2026-12-23（計画）: この計画のファイル（`plan_path`）は前の flow（dws-zbndy）の計画を上書きした。前の計画はコミットされておらず、決めたことのうち今も当てはまる物（T2、ブランチを publish の段に任せること、`design-candidate.md` の道、置き場、`check-import.sh` の正本、字下げ）はこの Decision Log に書き直した
 - 2026-12-23（計画）: この計画の code block の中の字下げは空白 4 つで書いた。計画は PR に入り、CI の markdownlint の MD010（hard tabs）が code block の中のタブも落とすため。fence を含む PR の本文の下書きは、外側を 5 つの backtick の fence にした
+- 2026-12-30（レビュー）: レビューの時の `claude -p` の比較を、`check-import.sh` の結果で代えて省く案を出したが、人の決定で採らず、比較を行うことにした
+- 2026-12-30（レビュー）: 比較 1 の数え方を `grep` から `awk` に変えた。前の `grep` は番号と「→ 検証:」が同じ行にある段だけを数え、見出しの段や、次の行に「→ 検証:」を書いた段を 0 件にするので、差があるのに PR を閉じるおそれがあった。判定の基準（2 以上はある、0 は無い、1 は変更前ならある・変更後なら無い）は変えない。比較を走らせる前に変えたので、結果を見て基準を選んだものではない
+- 2026-12-30（レビュー）: 計画と要件の `trace.upstream` の設計の道を、コミットした `design-candidate.md`（`brainstorming/design.md` と同じ sha256）にした。前の道はコミットされておらず、clone した人が開けないため
