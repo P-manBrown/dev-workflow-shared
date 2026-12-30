@@ -27,7 +27,8 @@
     ".github/COMMIT_CONVENTION",
     ".lefthook/pre-commit/tests",
     ".claude/hooks/plan-completion-trigger.sh",
-    ".claude/hooks/tests"
+    ".claude/hooks/tests",
+    ".claude/skills/git-spice-workflow"
   ],
   "delete": [
     {"path": ".claude/skills/execution-plan", "repos": ["tascon-frontend"]},
