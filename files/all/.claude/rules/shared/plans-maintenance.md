@@ -26,6 +26,6 @@ paths:
 
 ## PRとの対応
 
-- planとPRの対応は、PR本文のRelated DocumentsのPlan行で持つ。印の書き方は`plan-completion` skillに従う
+- planとPRの対応は、PR本文のRelated DocumentsのPlan行で持つ。印の書き方は`git-spice-workflow` skillに従う
 - 別のplanの作業は、できるだけそのplanのブランチで行う
 - 別のplanの作業をした、または自分の作業が別のplanに影響してそのplanを更新したら、そのPRのRelated Documentsに、そのplanを指すPlan行を足す
