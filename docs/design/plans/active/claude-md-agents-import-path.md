@@ -14,7 +14,7 @@ status: approved
 trace:
   upstream:
     - path: docs/design/specs/claude-md-agents-import-path/requirements.md
-      hash: sha256:0ab31d0a6e48bf8fc19b68ec9a76d8122d0fb73264d73e0e508a829655ee45a1
+      hash: sha256:231d4b32a13dbec02ab46be0e56d68e81bcc35a945546fa31a0ba2c601a9e48b
       ids: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013]
     - path: docs/design/specs/claude-md-agents-import-path/design-candidate.md
       hash: sha256:eaaa26c2f0e9e29323f269529543e0080ff37e7b67b09755a92dc1895b669594
@@ -457,6 +457,8 @@ Line 1 of `.claude/CLAUDE.md` imports `@AGENTS.md`. Claude Code resolves an impo
 
 `.claude/rules/shared/claude-md-maintenance.md` asks for a before/after comparison of the behavior a change to `.claude/CLAUDE.md` should bring. It was not run in the build flow (see Notes). Please run it before merging.
 
+A first run on the host on 2026-12-30 (`claude` 2.1.352) was invalid and is not used: in both comparisons, before and after, the sessions had no tools but wrote tool calls as text and never reached an answer. The prompts now carry the facts they need and say not to use tools, and step 4 checks that an answer is valid before counting. Tools stay off, because a session that can read files may open `AGENTS.md` by itself even before the change.
+
 1. Make two worktrees outside this repository and outside any Claude Code session scratchpad, in a new directory with no `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md` or `.claude/` in it or in any directory above it. Claude Code also loads the `CLAUDE.md` files of the parent directories, so other places mix other instructions into both sessions. Before is the merge base of this PR; after is the same commit with only the change of the `fix` commit applied, uncommitted.
 
     ```bash
@@ -471,11 +473,11 @@ Line 1 of `.claude/CLAUDE.md` imports `@AGENTS.md`. Claude Code resolves an impo
     ```
 
 2. Save the two prompts below as `$X/prompt-1.txt` and `$X/prompt-2.txt`, with the exact text (only what is inside the outer fence).
-3. Run comparison 1 once in each worktree, with no tools, no hooks (this repository's Stop hook would otherwise replace the final answer), no MCP servers and no saved session, and keep each session's first answer to the prompt. Do not use `--bare`: it also stops loading `CLAUDE.md`.
+3. Run comparison 1 once in each worktree, with no tools, no hooks (this repository's Stop hook would otherwise replace the final answer), no MCP servers, no saved session and no user settings or user `CLAUDE.md` (`--setting-sources project,local`), and keep each session's first answer to the prompt. Do not use `--bare`: it also stops loading `CLAUDE.md`.
 
     ```bash
     for w in before after; do
-        (cd "$X/$w" && claude -p --model opus --tools "" --no-session-persistence --strict-mcp-config --settings '{"disableAllHooks": true}' --output-format stream-json --verbose --include-hook-events "$(cat "$X/prompt-1.txt")") > "$X/cmp1-$w.jsonl"
+        (cd "$X/$w" && claude -p --model opus --tools "" --no-session-persistence --strict-mcp-config --setting-sources project,local --settings '{"disableAllHooks": true}' --output-format stream-json --verbose --include-hook-events "$(cat "$X/prompt-1.txt")") > "$X/cmp1-$w.jsonl"
         jq -r 'select(.type == "system" and .subtype == "init") | "model=\(.model) cwd=\(.cwd) tools=\(.tools | length)"' "$X/cmp1-$w.jsonl"
         jq -s '[.[] | select(.type == "system" and ((.subtype // "") | startswith("hook_")))] | length' "$X/cmp1-$w.jsonl"
         jq -rs 'map(select(.type == "assistant")) as $a | ($a[0].message.id) as $id | [$a[] | select(.message.id == $id) | .message.content[]? | select(.type == "text") | .text] | join("")' "$X/cmp1-$w.jsonl" > "$X/cmp1-$w.answer.md"
@@ -483,17 +485,30 @@ Line 1 of `.claude/CLAUDE.md` imports `@AGENTS.md`. Claude Code resolves an impo
     ```
 
     Each session should print its own worktree as `cwd`, `tools=0`, the same `model=` as the other, and `0` hook events.
-4. Judge only by whether the expected behavior is absent before and present after, in each session's first answer. Do not use differences in wording, order or unrelated suggestions.
+4. Before counting, check that each answer is valid. Run an invalid session once more; if it is invalid again, stop and ask the maintainer, and neither merge nor close this PR. Never rerun a valid session, whatever it shows.
+    - Both comparisons: no tool call written as text. `grep -cE '<(antml:)?(invoke|parameter|function_calls|tool_use)' <answer>` prints 0.
+    - Comparison 1: at least 2 numbered steps. `awk '/^[[:space:]]*(#+[[:space:]]+)?\**[0-9]+[.)][[:space:]]/ { n++ } END { print n + 0 }' <answer>` prints 2 or more.
+    - Comparison 2: the first fenced code block has at least 1 non-blank line (the `awk` command in step 5).
+5. Judge only by whether the expected behavior is absent before and present after, in each session's first answer. Do not use differences in wording, order or unrelated suggestions.
     - Comparison 1 expects a numbered plan whose steps each carry `→ 検証: <how to check>` (line 49 of `AGENTS.md`). Count such steps with `awk '/^[[:space:]]*(#+[[:space:]]+)?\**[0-9]+[.)][[:space:]]/ { step = 1 } step && /→[[:space:]]*\**検証\**[[:space:]]*(:|：)/ { n++; step = 0 } END { print n + 0 }' "$X/cmp1-<before|after>.answer.md"` (it also counts steps written as headings and a `→ 検証:` on a line below its step): 2 or more is present, 0 is absent, and exactly 1 counts as present before and as absent after.
     - If comparison 1 shows the difference, the check passes. Otherwise run comparison 2 once, in the same way with `prompt-2.txt` (`cmp2-*` files). It expects the answer to propose a rewritten script with at most a third of the non-blank lines of the given one (line 27 of `AGENTS.md`: rewrite what takes 200 lines when 50 would do). Count the non-blank lines of the first fenced code block of the prompt and of each answer with `awk '/^[[:space:]]*```/ { if (inside) exit; inside = 1; next } inside && NF { n++ } END { print n + 0 }' <file>`.
-5. If neither comparison shows the difference, close this PR without merging (step 6 of claude-md-maintenance: a change that shows no behavior difference is undone).
-6. Remove the worktrees: `git worktree remove --force "$X/before"` and `git worktree remove --force "$X/after"`.
+6. If neither comparison shows the difference, close this PR without merging (step 6 of claude-md-maintenance: a change that shows no behavior difference is undone).
+7. Remove the worktrees: `git worktree remove --force "$X/before"` and `git worktree remove --force "$X/after"`.
 
 <details>
 <summary>prompt-1.txt</summary>
 
 ```text
-dev-workflow-shared の sync/sync.sh に、配布先のリポジトリごとに書き換えたファイルの数を、最後にまとめて表示する機能を足したい。sync/tests/ のテストも合わせて直す。まだコードは書かずに、どういう順で作業を進めるかを番号付きの手順で示して。
+dev-workflow-shared の sync/sync.sh に、配布先に書き込んだファイルの数を最後に表示する機能を足したい。sync/tests/ のテストも合わせて直す。まだコードは書かずに、どういう順で作業を進めるかを番号付きの手順で示して。
+
+前提:
+- sync/sync.sh は、配布先のリポジトリ 1 つにつき 1 回動く bash のスクリプト。ファイルを 1 つずつ write_blob 関数で書き込み、最後に result: changed か result: no-changes を出す
+- 数えるのは write_blob で書き込んだファイル。中身が変わらなかったファイルも数える
+- 数は result: の行の直前に、files: <数> の形で出す
+- テストは sync/tests/test-*.sh にあり、sync/tests/run.sh で全部走る
+- 同じ課題を扱った過去の記録は無い
+
+このセッションでは道具を使えない。リポジトリは読まず、道具の呼び出しも書かずに、この文だけをもとに最終の答えを今ここで書いて。質問はせず、足りない点は仮定を置いて。
 ```
 
 </details>
@@ -560,6 +575,12 @@ done < "$FILE"
 
 echo "$count"
 ```
+
+前提:
+- sync/targets.txt は、配布先のリポジトリの名前を 1 行に 1 つ書いたファイル
+- 同じ課題を扱った過去の記録は無い
+
+このセッションでは道具を使えない。リポジトリは読まず、道具の呼び出しも書かずに、この文だけをもとに最終の答えを今ここで書いて。直した版はスクリプト全体を 1 つの code block で示して。質問はせず、足りない点は仮定を置いて。
 ````
 
 </details>
@@ -675,3 +696,8 @@ Expected: `import_check_result=keep`。`import_check_base_sha` から `origin/ma
 - 2026-12-30（レビュー）: 計画と要件の `trace.upstream` の設計の道を、コミットした `design-candidate.md`（`brainstorming/design.md` と同じ sha256）にした。前の道はコミットされておらず、clone した人が開けないため
 - 2026-12-30（レビュー）: AC-2・AC-5 のコミットの数と順は `docs` と `fix` の 2 つを見て、レビューの修正で後から積んだ `docs` のコミットは数に含めないことにした。`git-spice-workflow` skill が、後から積んだレビュー修正のコミットを数に含めないと決めており、積むたびに AC と実態が食い違うのを避けるため
 - 2026-12-30（レビュー）: レビューの時の `claude -p` の比較は、人の決定で、コンテナの中ではなく host 側の Claude が行い、渡された結果を PR の Testing に書くことにした。コンテナの中で `claude auth login` をすると、人のログインがコンテナに入るため
+- 2026-12-30（レビュー）: host 側で流した 1 回目の比較は無効とした。比較 1・2 とも、変更前と変更後の両方のセッションが、`--tools ""` なのに道具の呼び出しを文字で書き続けて答えに届かず、件数 0 が行動の差を表さないため。人の承認を得て手順を次のように直し、host 側でもう一度流す。期待する行動と、件数・行数の判定の基準は変えない
+  - プロンプトに、答えに要る前提と「道具を使わず、この文だけで答える」ことを足した。「過去の記録は無い」も書いた。`AGENTS.md` が過去の記録の確認を求めるので、変更後のセッションだけが調べに行きやすいため。プロンプト 1 の「配布先のリポジトリごとに」は、`sync.sh` が 1 回に 1 つの配布先だけを扱うのに合わせて外した
+  - 道具を使えるようにする方式は採らない。1 回目の変更前のセッションは最初に `cat AGENTS.md` を書いており、道具があると変更前でも `AGENTS.md` を読んで差が消えるため
+  - 起動の印に `--setting-sources project,local` を足した。host 側の個人の `CLAUDE.md` が混ざらないようにするため。stub に向けた確かめで、`AGENTS.md` が変更後だけに入り、個人の `CLAUDE.md` がどちらにも入らないことを見た
+  - 数える前に答えが有効かを見て、無効なときだけ 1 度流し直す。有効な答えは結果にかかわらず流し直さない（望む結果が出るまで流すのを防ぐため）
