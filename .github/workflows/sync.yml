@@ -150,6 +150,11 @@ jobs:
             echo
             echo "## Hook registrations in .claude/settings.json"
             sed -n 's/^hook: \(.*\)$/- `\1`/p' sync-output.txt
+            echo
+            echo "### Related Documents"
+            echo
+            echo "- Plan: N/A"
+            echo "- Spec: N/A"
           } >pr-body.md
           pr_number=$(gh pr list --repo "P-manBrown/$REPO" --head "$SYNC_BRANCH" --state open --json number --jq '.[0].number // empty')
           if [ -z "$pr_number" ]; then
