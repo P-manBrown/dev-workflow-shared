@@ -45,7 +45,7 @@ body:
       description: バグが発生した環境について記述してください。
       placeholder: |
         - OS: [e.g. macOS(v15.1)]
-        - 実行した環境: [e.g. 使った道具とそのバージョン]
+        - 実行した環境: [e.g. 使ったツールとそのバージョン]
     validations:
       required: true
   - type: textarea

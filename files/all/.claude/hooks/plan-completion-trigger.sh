@@ -52,7 +52,7 @@ marks=$(printf '%s' "$result" | jq -r '
   (.missing_marker[] | "- \(.plan): 指す PR（\(.prs | map("#\(.)") | join(", "))）はすべて main にマージ済みだが、✅ の Plan 行が無い"),
   (.unreadable[] | "- #\(.pr): 読めない Plan 行: \(.line)")')
 if [ -n "$marks" ]; then
-  messages+="次の PR の Related Documents の印を人に知らせ、直してもらうこと（自動で直さない）:"$'\n'"$marks"$'\n'
+  messages+="次の PR の Related Documents のマーカーを人に知らせ、直してもらうこと（自動で直さない）:"$'\n'"$marks"$'\n'
 fi
 
 [ -n "$messages" ] || exit 0
