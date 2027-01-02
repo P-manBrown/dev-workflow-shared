@@ -79,8 +79,36 @@ jobs:
         with:
           globs: "**/*.{md,markdown}"
 
+  biome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BIOME_VERSION: 2.4.6
+      BIOME_SHA256: 6bc192f1f0b3495443472d95bd4dbfc9372c17f7ac51256d635192ca525da59d
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Biome
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/biome" "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%40${BIOME_VERSION}/biome-linux-x64"
+          echo "${BIOME_SHA256}  $RUNNER_TEMP/biome" | sha256sum --check --strict
+          chmod +x "$RUNNER_TEMP/biome"
+
+      - name: Check the format of the shared JSON files
+        run: |
+          biome="$RUNNER_TEMP/biome"
+          "$biome" --version
+          # List first so that a failing git ls-files fails the step
+          # instead of looking like "no JSON files".
+          list=$RUNNER_TEMP/biome.list
+          git ls-files -z -- ':(glob)files/all/**/*.json' >"$list"
+          xargs -0 --no-run-if-empty "$biome" format --indent-style=space --indent-width=2 <"$list"
+
   checks:
-    needs: [test, shellcheck, markdownlint]
+    needs: [test, shellcheck, markdownlint, biome]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
